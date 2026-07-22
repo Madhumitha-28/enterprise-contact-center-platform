@@ -1,0 +1,31 @@
+
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: cc_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dataeng
+      POSTGRES_PASSWORD: dataeng
+      POSTGRES_DB: contact_center
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  pyspark:
+    build:
+      context: ./pyspark
+      dockerfile: Dockerfile
+    container_name: cc_pyspark
+    volumes:
+      - ./data:/app/data
+      - ./pyspark:/app
+    working_dir: /app
+    command: ["python", "transform.py"]
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:

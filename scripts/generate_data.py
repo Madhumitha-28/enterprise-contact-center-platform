@@ -42,14 +42,13 @@ REGIONS = ["Northeast", "Midwest", "South", "West"]
 RESOLUTION_STATUSES = ["Resolved", "Escalated", "Unresolved"]
 RESOLUTION_WEIGHTS = [0.80, 0.15, 0.05]
 
-
 def generate_agents(n=150):
-  agents=[]
-  for i in range(1,n+1):
-    hire_date=fake.date_between(start_date="-6y", end_date="-30d")
-    tenure_months=max(1,(datetime.now().date()-hire_date).days// 30)
-    agents.append({
-       "agent_id": f"AGT{i:05d}",
+    agents = []
+    for i in range(1, n + 1):
+        hire_date = fake.date_between(start_date="-6y", end_date="-30d")
+        tenure_months = max(1, (datetime.now().date() - hire_date).days // 30)
+        agents.append({
+            "agent_id": f"AGT{i:05d}",
             "agent_name": fake.name(),
             "team": random.choice(TEAMS),
             "tenure_months": tenure_months,

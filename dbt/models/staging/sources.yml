@@ -1,0 +1,10 @@
+version: 2
+ 
+sources:
+  - name: staging
+    schema: staging
+    tables:
+      - name: agents
+      - name: customers
+      - name: queues
+      - name: fact_interaction

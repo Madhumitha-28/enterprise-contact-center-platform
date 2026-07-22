@@ -1,0 +1,2384 @@
+[0m16:26:52.441731 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002885CFB6ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002885CC477A0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002885C8258E0>]}
+
+
+============================== 16:26:52.461942 | b88598d5-de8b-4fb5-9b17-45da1e10c896 ==============================
+[0m16:26:52.461942 [info ] [MainThread]: Running with dbt=1.12.0
+[0m16:26:52.463954 [debug] [MainThread]: running dbt with arguments {'maximum_seed_size_mib': '1', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'static_parser': 'True', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\madhu\\.dbt', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'invocation_command': 'dbt debug', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'E:\\enterprise-contact-center-platform\\dbt\\logs'}
+[0m16:26:52.487770 [info ] [MainThread]: dbt version: 1.12.0
+[0m16:26:52.487770 [info ] [MainThread]: python version: 3.12.10
+[0m16:26:52.487770 [info ] [MainThread]: python path: E:\enterprise-contact-center-platform\venv\Scripts\python.exe
+[0m16:26:52.487770 [info ] [MainThread]: os info: Windows-11-10.0.26200-SP0
+[0m16:26:52.535499 [info ] [MainThread]: Using profiles dir at C:\Users\madhu\.dbt
+[0m16:26:52.535499 [info ] [MainThread]: Using profiles.yml file at C:\Users\madhu\.dbt\profiles.yml
+[0m16:26:52.535499 [info ] [MainThread]: Using dbt_project.yml file at E:\enterprise-contact-center-platform\dbt\dbt_project.yml
+[0m16:26:52.535499 [info ] [MainThread]: adapter type: postgres
+[0m16:26:52.535499 [info ] [MainThread]: adapter version: 1.11.0
+[0m16:26:52.674323 [info ] [MainThread]: Configuration:
+[0m16:26:52.677077 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m16:26:52.677077 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m16:26:52.677077 [info ] [MainThread]: Required dependencies:
+[0m16:26:52.677077 [debug] [MainThread]: Executing "git --help"
+[0m16:26:52.723020 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Reset current HEAD to the specified state\n   switch     Switch branches\n   tag        Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m16:26:52.723020 [debug] [MainThread]: STDERR: "b''"
+[0m16:26:52.723020 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m16:26:52.724566 [info ] [MainThread]: Connection:
+[0m16:26:52.724566 [info ] [MainThread]:   host: localhost
+[0m16:26:52.724566 [info ] [MainThread]:   port: 5432
+[0m16:26:52.724566 [info ] [MainThread]:   user: dataeng
+[0m16:26:52.724566 [info ] [MainThread]:   database: contact_center
+[0m16:26:52.724566 [info ] [MainThread]:   schema: public
+[0m16:26:52.724566 [info ] [MainThread]:   connect_timeout: 10
+[0m16:26:52.724566 [info ] [MainThread]:   role: None
+[0m16:26:52.724566 [info ] [MainThread]:   search_path: None
+[0m16:26:52.724566 [info ] [MainThread]:   keepalives_idle: 0
+[0m16:26:52.728159 [info ] [MainThread]:   sslmode: None
+[0m16:26:52.728159 [info ] [MainThread]:   sslcert: None
+[0m16:26:52.728159 [info ] [MainThread]:   sslkey: None
+[0m16:26:52.728159 [info ] [MainThread]:   sslrootcert: None
+[0m16:26:52.728159 [info ] [MainThread]:   application_name: dbt
+[0m16:26:52.728159 [info ] [MainThread]:   autocommit: False
+[0m16:26:52.730167 [info ] [MainThread]:   retries: 1
+[0m16:26:52.730167 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m16:26:52.904546 [debug] [MainThread]: Acquiring new postgres connection 'debug'
+[0m16:26:52.952634 [debug] [MainThread]: Using postgres connection "debug"
+[0m16:26:52.953634 [debug] [MainThread]: On debug: select 1 as id
+[0m16:26:52.953634 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m16:26:53.017207 [debug] [MainThread]: SQL status: SELECT 1 in 0.064 seconds
+[0m16:26:53.019883 [debug] [MainThread]: On debug: Close
+[0m16:26:53.020523 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m16:26:53.021211 [info ] [MainThread]: [32mAll checks passed![0m
+[0m16:26:53.021986 [debug] [MainThread]: Command `dbt debug` succeeded at 16:26:53.021986 after 0.79 seconds
+[0m16:26:53.022657 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m16:26:53.023284 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002885E970470>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002885EAA7B00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002885EC9BC20>]}
+[0m16:26:53.023284 [debug] [MainThread]: Flushing usage events
+[0m16:26:54.468896 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:27:33.090048 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015EC57B5490>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015EC90F1340>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015EC90CE960>]}
+
+
+============================== 16:27:33.090048 | f521825b-ab91-4831-b9ed-ae26fac9dc90 ==============================
+[0m16:27:33.090048 [info ] [MainThread]: Running with dbt=1.12.0
+[0m16:27:33.090048 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\madhu\\.dbt', 'invocation_command': 'dbt run', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'E:\\enterprise-contact-center-platform\\dbt\\logs'}
+[0m16:27:33.401252 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'f521825b-ab91-4831-b9ed-ae26fac9dc90', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ECADFB620>]}
+[0m16:27:33.465346 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'f521825b-ab91-4831-b9ed-ae26fac9dc90', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ECA8FEC30>]}
+[0m16:27:33.466352 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m16:27:33.746042 [debug] [MainThread]: checksum: 476545d40007f71f2db72b6e3563ab4f0324eec81363b6849789bb3914a1367d, vars: {}, profile: contact_center, target: dev, version: 1.12.0
+[0m16:27:33.746042 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m16:27:33.746042 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': 'f521825b-ab91-4831-b9ed-ae26fac9dc90', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ECA94BE00>]}
+[0m16:27:38.039883 [warn ] [MainThread]: [[33mWARNING[0m][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+functionality
+Found top-level arguments to test `relationships` defined on 'fact_interaction'
+in package 'contact_center' (models\marts\schema.yml). Arguments to generic
+tests should be nested under the `arguments` property.
+[0m16:27:38.039883 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': 'f521825b-ab91-4831-b9ed-ae26fac9dc90', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ECB71F920>]}
+[0m16:27:38.358784 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'f521825b-ab91-4831-b9ed-ae26fac9dc90', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ECB71EC60>]}
+[0m16:27:38.452515 [debug] [MainThread]: Wrote artifact WritableManifest to E:\enterprise-contact-center-platform\dbt\target\manifest.json
+[0m16:27:38.495241 [debug] [MainThread]: Wrote artifact SemanticManifest to E:\enterprise-contact-center-platform\dbt\target\semantic_manifest.json
+[0m16:27:38.555727 [debug] [MainThread]: Wrote artifact OsiDocument to E:\enterprise-contact-center-platform\dbt\target\osi_document.json
+[0m16:27:38.622352 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'f521825b-ab91-4831-b9ed-ae26fac9dc90', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ECB7FCC20>]}
+[0m16:27:38.622352 [info ] [MainThread]: Found 9 models, 18 data tests, 4 sources, 477 macros
+[0m16:27:38.622352 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'f521825b-ab91-4831-b9ed-ae26fac9dc90', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ECB7AA3F0>]}
+[0m16:27:38.622352 [info ] [MainThread]: 
+[0m16:27:38.622352 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m16:27:38.622352 [info ] [MainThread]: 
+[0m16:27:38.622352 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m16:27:38.622352 [debug] [ThreadPool]: Acquiring new postgres connection 'list_contact_center'
+[0m16:27:38.682545 [debug] [ThreadPool]: Using postgres connection "list_contact_center"
+[0m16:27:38.682545 [debug] [ThreadPool]: On list_contact_center: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "connection_name": "list_contact_center"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m16:27:38.682545 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:27:38.745988 [debug] [ThreadPool]: SQL status: SELECT 5 in 0.057 seconds
+[0m16:27:38.749185 [debug] [ThreadPool]: On list_contact_center: Close
+[0m16:27:38.753142 [debug] [ThreadPool]: Acquiring new postgres connection 'list_contact_center_public'
+[0m16:27:38.770672 [debug] [ThreadPool]: Using postgres connection "list_contact_center_public"
+[0m16:27:38.770672 [debug] [ThreadPool]: On list_contact_center_public: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "connection_name": "list_contact_center_public"} */
+select
+      'contact_center' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'public'
+    union all
+    select
+      'contact_center' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'public'
+    union all
+    select
+      'contact_center' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'public'
+    union all
+    select distinct
+     'contact_center' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'public'
+  
+[0m16:27:38.770672 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:27:38.838313 [debug] [ThreadPool]: SQL status: SELECT 0 in 0.066 seconds
+[0m16:27:38.838313 [debug] [ThreadPool]: On list_contact_center_public: ROLLBACK
+[0m16:27:38.842722 [debug] [ThreadPool]: On list_contact_center_public: Close
+[0m16:27:38.849622 [debug] [MainThread]: Using postgres connection "master"
+[0m16:27:38.850287 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m16:27:38.850287 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m16:27:38.870223 [debug] [MainThread]: SQL status: SELECT 0 in 0.019 seconds
+[0m16:27:38.871394 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'f521825b-ab91-4831-b9ed-ae26fac9dc90', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015EC61DA030>]}
+[0m16:27:38.871965 [debug] [MainThread]: On master: ROLLBACK
+[0m16:27:38.873768 [debug] [MainThread]: On master: COMMIT
+[0m16:27:38.874331 [debug] [MainThread]: Using postgres connection "master"
+[0m16:27:38.874331 [debug] [MainThread]: On master: COMMIT
+[0m16:27:38.877245 [debug] [MainThread]: SQL status: COMMIT in 0.003 seconds
+[0m16:27:38.877792 [debug] [MainThread]: On master: Close
+[0m16:27:38.903866 [debug] [Thread-1 (]: Began running node model.contact_center.stg_agents
+[0m16:27:38.903866 [debug] [Thread-2 (]: Began running node model.contact_center.stg_customers
+[0m16:27:38.903866 [info ] [Thread-1 (]: 1 of 8 START sql view model public.stg_agents .................................. [RUN]
+[0m16:27:38.903866 [debug] [Thread-3 (]: Began running node model.contact_center.stg_interactions
+[0m16:27:38.903866 [debug] [Thread-4 (]: Began running node model.contact_center.stg_queues
+[0m16:27:38.903866 [info ] [Thread-2 (]: 2 of 8 START sql view model public.stg_customers ............................... [RUN]
+[0m16:27:38.903866 [debug] [Thread-1 (]: Acquiring new postgres connection 'model.contact_center.stg_agents'
+[0m16:27:38.903866 [info ] [Thread-3 (]: 3 of 8 START sql view model public.stg_interactions ............................ [RUN]
+[0m16:27:38.903866 [debug] [Thread-2 (]: Acquiring new postgres connection 'model.contact_center.stg_customers'
+[0m16:27:38.903866 [info ] [Thread-4 (]: 4 of 8 START sql view model public.stg_queues .................................. [RUN]
+[0m16:27:38.916140 [debug] [Thread-1 (]: Began compiling node model.contact_center.stg_agents
+[0m16:27:38.916140 [debug] [Thread-3 (]: Acquiring new postgres connection 'model.contact_center.stg_interactions'
+[0m16:27:38.916140 [debug] [Thread-2 (]: Began compiling node model.contact_center.stg_customers
+[0m16:27:38.916140 [debug] [Thread-4 (]: Acquiring new postgres connection 'model.contact_center.stg_queues'
+[0m16:27:38.916140 [debug] [Thread-1 (]: Writing injected SQL for node "model.contact_center.stg_agents"
+[0m16:27:38.916140 [debug] [Thread-3 (]: Began compiling node model.contact_center.stg_interactions
+[0m16:27:38.916140 [debug] [Thread-2 (]: Writing injected SQL for node "model.contact_center.stg_customers"
+[0m16:27:38.916140 [debug] [Thread-4 (]: Began compiling node model.contact_center.stg_queues
+[0m16:27:38.916140 [debug] [Thread-3 (]: Writing injected SQL for node "model.contact_center.stg_interactions"
+[0m16:27:38.916140 [debug] [Thread-4 (]: Writing injected SQL for node "model.contact_center.stg_queues"
+[0m16:27:38.931914 [debug] [Thread-1 (]: Began executing node model.contact_center.stg_agents
+[0m16:27:38.944061 [debug] [Thread-4 (]: Began executing node model.contact_center.stg_queues
+[0m16:27:38.949402 [debug] [Thread-2 (]: Began executing node model.contact_center.stg_customers
+[0m16:27:38.972216 [debug] [Thread-4 (]: Writing runtime sql for node "model.contact_center.stg_queues"
+[0m16:27:38.974209 [debug] [Thread-2 (]: Writing runtime sql for node "model.contact_center.stg_customers"
+[0m16:27:38.977107 [debug] [Thread-1 (]: Writing runtime sql for node "model.contact_center.stg_agents"
+[0m16:27:38.978196 [debug] [Thread-3 (]: Began executing node model.contact_center.stg_interactions
+[0m16:27:38.982260 [debug] [Thread-3 (]: Writing runtime sql for node "model.contact_center.stg_interactions"
+[0m16:27:38.986019 [debug] [Thread-4 (]: Using postgres connection "model.contact_center.stg_queues"
+[0m16:27:38.987026 [debug] [Thread-4 (]: On model.contact_center.stg_queues: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_queues"} */
+
+  create view "contact_center"."public"."stg_queues__dbt_tmp"
+    
+    
+  as (
+    select
+    queue_id,
+    queue_name,
+    sla_threshold_seconds
+from "contact_center"."staging"."queues"
+  );
+[0m16:27:38.987026 [debug] [Thread-2 (]: Using postgres connection "model.contact_center.stg_customers"
+[0m16:27:38.988017 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m16:27:38.988017 [debug] [Thread-2 (]: On model.contact_center.stg_customers: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_customers"} */
+
+  create view "contact_center"."public"."stg_customers__dbt_tmp"
+    
+    
+  as (
+    select
+    customer_id,
+    account_type,
+    account_tenure_months,
+    region
+from "contact_center"."staging"."customers"
+  );
+[0m16:27:38.989018 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.stg_agents"
+[0m16:27:38.989784 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.stg_interactions"
+[0m16:27:38.990867 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m16:27:38.990867 [debug] [Thread-1 (]: On model.contact_center.stg_agents: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_agents"} */
+
+  create view "contact_center"."public"."stg_agents__dbt_tmp"
+    
+    
+  as (
+    select
+    agent_id,
+    agent_name,
+    team,
+    tenure_months,
+    hire_date
+from "contact_center"."staging"."agents"
+  );
+[0m16:27:38.991863 [debug] [Thread-3 (]: On model.contact_center.stg_interactions: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_interactions"} */
+
+  create view "contact_center"."public"."stg_interactions__dbt_tmp"
+    
+    
+  as (
+    select
+    interaction_id,
+    interaction_type,
+    date_key,
+    agent_id,
+    customer_id,
+    queue_id,
+    talk_time_seconds,
+    hold_time_seconds,
+    wrap_time_seconds,
+    handle_time_seconds,
+    resolution_status,
+    csat_score,
+    fraud_flag,
+    sla_breached,
+    created_at
+from "contact_center"."staging"."fact_interaction"
+  );
+[0m16:27:38.992892 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m16:27:38.994040 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m16:27:39.026610 [debug] [Thread-1 (]: SQL status: CREATE VIEW in 0.034 seconds
+[0m16:27:39.033478 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.stg_agents"
+[0m16:27:39.033478 [debug] [Thread-1 (]: On model.contact_center.stg_agents: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_agents"} */
+alter table "contact_center"."public"."stg_agents__dbt_tmp" rename to "stg_agents"
+[0m16:27:39.034370 [debug] [Thread-4 (]: SQL status: CREATE VIEW in 0.046 seconds
+[0m16:27:39.034813 [debug] [Thread-3 (]: SQL status: CREATE VIEW in 0.041 seconds
+[0m16:27:39.039066 [debug] [Thread-4 (]: Using postgres connection "model.contact_center.stg_queues"
+[0m16:27:39.039696 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.005 seconds
+[0m16:27:39.043488 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.stg_interactions"
+[0m16:27:39.044281 [debug] [Thread-2 (]: SQL status: CREATE VIEW in 0.054 seconds
+[0m16:27:39.044852 [debug] [Thread-4 (]: On model.contact_center.stg_queues: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_queues"} */
+alter table "contact_center"."public"."stg_queues__dbt_tmp" rename to "stg_queues"
+[0m16:27:39.063124 [debug] [Thread-1 (]: On model.contact_center.stg_agents: COMMIT
+[0m16:27:39.064127 [debug] [Thread-3 (]: On model.contact_center.stg_interactions: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_interactions"} */
+alter table "contact_center"."public"."stg_interactions__dbt_tmp" rename to "stg_interactions"
+[0m16:27:39.066719 [debug] [Thread-2 (]: Using postgres connection "model.contact_center.stg_customers"
+[0m16:27:39.067689 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.stg_agents"
+[0m16:27:39.069075 [debug] [Thread-2 (]: On model.contact_center.stg_customers: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_customers"} */
+alter table "contact_center"."public"."stg_customers__dbt_tmp" rename to "stg_customers"
+[0m16:27:39.070074 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.002 seconds
+[0m16:27:39.070649 [debug] [Thread-1 (]: On model.contact_center.stg_agents: COMMIT
+[0m16:27:39.071233 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.003 seconds
+[0m16:27:39.074237 [debug] [Thread-4 (]: On model.contact_center.stg_queues: COMMIT
+[0m16:27:39.075428 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.003 seconds
+[0m16:27:39.078923 [debug] [Thread-3 (]: On model.contact_center.stg_interactions: COMMIT
+[0m16:27:39.079524 [debug] [Thread-1 (]: SQL status: COMMIT in 0.004 seconds
+[0m16:27:39.080128 [debug] [Thread-4 (]: Using postgres connection "model.contact_center.stg_queues"
+[0m16:27:39.094353 [debug] [Thread-4 (]: On model.contact_center.stg_queues: COMMIT
+[0m16:27:39.082567 [debug] [Thread-2 (]: On model.contact_center.stg_customers: COMMIT
+[0m16:27:39.092989 [debug] [Thread-1 (]: Applying DROP to: "contact_center"."public"."stg_agents__dbt_backup"
+[0m16:27:39.083172 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.stg_interactions"
+[0m16:27:39.098667 [debug] [Thread-2 (]: Using postgres connection "model.contact_center.stg_customers"
+[0m16:27:39.105162 [debug] [Thread-4 (]: SQL status: COMMIT in 0.010 seconds
+[0m16:27:39.111680 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.stg_agents"
+[0m16:27:39.112324 [debug] [Thread-3 (]: On model.contact_center.stg_interactions: COMMIT
+[0m16:27:39.113005 [debug] [Thread-2 (]: On model.contact_center.stg_customers: COMMIT
+[0m16:27:39.114834 [debug] [Thread-4 (]: Applying DROP to: "contact_center"."public"."stg_queues__dbt_backup"
+[0m16:27:39.114834 [debug] [Thread-1 (]: On model.contact_center.stg_agents: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_agents"} */
+drop view if exists "contact_center"."public"."stg_agents__dbt_backup" cascade
+[0m16:27:39.118946 [debug] [Thread-4 (]: Using postgres connection "model.contact_center.stg_queues"
+[0m16:27:39.118946 [debug] [Thread-4 (]: On model.contact_center.stg_queues: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_queues"} */
+drop view if exists "contact_center"."public"."stg_queues__dbt_backup" cascade
+[0m16:27:39.122466 [debug] [Thread-2 (]: SQL status: COMMIT in 0.004 seconds
+[0m16:27:39.125380 [debug] [Thread-2 (]: Applying DROP to: "contact_center"."public"."stg_customers__dbt_backup"
+[0m16:27:39.125931 [debug] [Thread-3 (]: SQL status: COMMIT in 0.008 seconds
+[0m16:27:39.126712 [debug] [Thread-1 (]: SQL status: DROP VIEW in 0.007 seconds
+[0m16:27:39.127995 [debug] [Thread-2 (]: Using postgres connection "model.contact_center.stg_customers"
+[0m16:27:39.128661 [debug] [Thread-4 (]: SQL status: DROP VIEW in 0.008 seconds
+[0m16:27:39.131326 [debug] [Thread-3 (]: Applying DROP to: "contact_center"."public"."stg_interactions__dbt_backup"
+[0m16:27:39.134173 [debug] [Thread-1 (]: On model.contact_center.stg_agents: Close
+[0m16:27:39.135282 [debug] [Thread-2 (]: On model.contact_center.stg_customers: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_customers"} */
+drop view if exists "contact_center"."public"."stg_customers__dbt_backup" cascade
+[0m16:27:39.135282 [debug] [Thread-4 (]: On model.contact_center.stg_queues: Close
+[0m16:27:39.135282 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.stg_interactions"
+[0m16:27:39.140822 [debug] [Thread-3 (]: On model.contact_center.stg_interactions: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_interactions"} */
+drop view if exists "contact_center"."public"."stg_interactions__dbt_backup" cascade
+[0m16:27:39.142076 [debug] [Thread-2 (]: SQL status: DROP VIEW in 0.003 seconds
+[0m16:27:39.144713 [debug] [Thread-2 (]: On model.contact_center.stg_customers: Close
+[0m16:27:39.145837 [debug] [Thread-3 (]: SQL status: DROP VIEW in 0.003 seconds
+[0m16:27:39.148134 [debug] [Thread-3 (]: On model.contact_center.stg_interactions: Close
+[0m16:27:39.148737 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'f521825b-ab91-4831-b9ed-ae26fac9dc90', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015EC6109700>]}
+[0m16:27:39.149353 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'f521825b-ab91-4831-b9ed-ae26fac9dc90', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ECBBE9370>]}
+[0m16:27:39.150611 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'f521825b-ab91-4831-b9ed-ae26fac9dc90', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ECAFBE750>]}
+[0m16:27:39.151225 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'f521825b-ab91-4831-b9ed-ae26fac9dc90', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ECBCA6630>]}
+[0m16:27:39.152910 [info ] [Thread-1 (]: 1 of 8 OK created sql view model public.stg_agents ............................. [[32mCREATE VIEW[0m in 0.23s]
+[0m16:27:39.154039 [info ] [Thread-4 (]: 4 of 8 OK created sql view model public.stg_queues ............................. [[32mCREATE VIEW[0m in 0.22s]
+[0m16:27:39.156210 [debug] [Thread-1 (]: Finished running node model.contact_center.stg_agents
+[0m16:27:39.154583 [info ] [Thread-3 (]: 3 of 8 OK created sql view model public.stg_interactions ....................... [[32mCREATE VIEW[0m in 0.23s]
+[0m16:27:39.157301 [debug] [Thread-4 (]: Finished running node model.contact_center.stg_queues
+[0m16:27:39.155674 [info ] [Thread-2 (]: 2 of 8 OK created sql view model public.stg_customers .......................... [[32mCREATE VIEW[0m in 0.24s]
+[0m16:27:39.157876 [debug] [Thread-3 (]: Finished running node model.contact_center.stg_interactions
+[0m16:27:39.159019 [debug] [Thread-2 (]: Finished running node model.contact_center.stg_customers
+[0m16:27:39.160161 [debug] [Thread-1 (]: Began running node model.contact_center.dim_agent
+[0m16:27:39.160727 [debug] [Thread-4 (]: Began running node model.contact_center.dim_queue
+[0m16:27:39.161317 [debug] [Thread-3 (]: Began running node model.contact_center.fact_interaction
+[0m16:27:39.162405 [debug] [Thread-2 (]: Began running node model.contact_center.dim_customer
+[0m16:27:39.161874 [info ] [Thread-1 (]: 5 of 8 START sql table model public.dim_agent .................................. [RUN]
+[0m16:27:39.162947 [info ] [Thread-4 (]: 6 of 8 START sql table model public.dim_queue .................................. [RUN]
+[0m16:27:39.163557 [info ] [Thread-3 (]: 7 of 8 START sql table model public.fact_interaction ........................... [RUN]
+[0m16:27:39.164565 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.contact_center.stg_agents, now model.contact_center.dim_agent)
+[0m16:27:39.164565 [info ] [Thread-2 (]: 8 of 8 START sql table model public.dim_customer ............................... [RUN]
+[0m16:27:39.165563 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly model.contact_center.stg_queues, now model.contact_center.dim_queue)
+[0m16:27:39.166562 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.contact_center.stg_interactions, now model.contact_center.fact_interaction)
+[0m16:27:39.166562 [debug] [Thread-1 (]: Began compiling node model.contact_center.dim_agent
+[0m16:27:39.167565 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.contact_center.stg_customers, now model.contact_center.dim_customer)
+[0m16:27:39.168572 [debug] [Thread-4 (]: Began compiling node model.contact_center.dim_queue
+[0m16:27:39.169179 [debug] [Thread-3 (]: Began compiling node model.contact_center.fact_interaction
+[0m16:27:39.173209 [debug] [Thread-1 (]: Writing injected SQL for node "model.contact_center.dim_agent"
+[0m16:27:39.173209 [debug] [Thread-2 (]: Began compiling node model.contact_center.dim_customer
+[0m16:27:39.176176 [debug] [Thread-4 (]: Writing injected SQL for node "model.contact_center.dim_queue"
+[0m16:27:39.178221 [debug] [Thread-3 (]: Writing injected SQL for node "model.contact_center.fact_interaction"
+[0m16:27:39.180187 [debug] [Thread-2 (]: Writing injected SQL for node "model.contact_center.dim_customer"
+[0m16:27:39.183186 [debug] [Thread-2 (]: Began executing node model.contact_center.dim_customer
+[0m16:27:39.183186 [debug] [Thread-1 (]: Began executing node model.contact_center.dim_agent
+[0m16:27:39.184189 [debug] [Thread-3 (]: Began executing node model.contact_center.fact_interaction
+[0m16:27:39.194302 [debug] [Thread-4 (]: Began executing node model.contact_center.dim_queue
+[0m16:27:39.194302 [debug] [Thread-2 (]: Writing runtime sql for node "model.contact_center.dim_customer"
+[0m16:27:39.204121 [debug] [Thread-1 (]: Writing runtime sql for node "model.contact_center.dim_agent"
+[0m16:27:39.204121 [debug] [Thread-3 (]: Writing runtime sql for node "model.contact_center.fact_interaction"
+[0m16:27:39.211251 [debug] [Thread-4 (]: Writing runtime sql for node "model.contact_center.dim_queue"
+[0m16:27:39.214241 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.dim_agent"
+[0m16:27:39.215242 [debug] [Thread-1 (]: On model.contact_center.dim_agent: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_agent"} */
+
+  
+    
+
+  create  table "contact_center"."public"."dim_agent__dbt_tmp"
+  
+  
+    as
+  
+  (
+    select
+    agent_id,
+    agent_name,
+    team,
+    tenure_months,
+    hire_date
+from "contact_center"."public"."stg_agents"
+  );
+  
+[0m16:27:39.215242 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:27:39.215242 [debug] [Thread-2 (]: Using postgres connection "model.contact_center.dim_customer"
+[0m16:27:39.216755 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.fact_interaction"
+[0m16:27:39.216755 [debug] [Thread-2 (]: On model.contact_center.dim_customer: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_customer"} */
+
+  
+    
+
+  create  table "contact_center"."public"."dim_customer__dbt_tmp"
+  
+  
+    as
+  
+  (
+    select
+    customer_id,
+    account_type,
+    account_tenure_months,
+    region
+from "contact_center"."public"."stg_customers"
+  );
+  
+[0m16:27:39.217749 [debug] [Thread-3 (]: On model.contact_center.fact_interaction: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.fact_interaction"} */
+
+  
+    
+
+  create  table "contact_center"."public"."fact_interaction__dbt_tmp"
+  
+  
+    as
+  
+  (
+    select
+    interaction_id,
+    interaction_type,
+    date_key,
+    agent_id,
+    customer_id,
+    queue_id,
+    talk_time_seconds,
+    hold_time_seconds,
+    wrap_time_seconds,
+    handle_time_seconds,
+    resolution_status,
+    csat_score,
+    fraud_flag,
+    sla_breached,
+    created_at
+from "contact_center"."public"."stg_interactions"
+  );
+  
+[0m16:27:39.218938 [debug] [Thread-4 (]: Using postgres connection "model.contact_center.dim_queue"
+[0m16:27:39.219522 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:27:39.220140 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m16:27:39.220710 [debug] [Thread-4 (]: On model.contact_center.dim_queue: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_queue"} */
+
+  
+    
+
+  create  table "contact_center"."public"."dim_queue__dbt_tmp"
+  
+  
+    as
+  
+  (
+    select
+    queue_id,
+    queue_name,
+    sla_threshold_seconds
+from "contact_center"."public"."stg_queues"
+  );
+  
+[0m16:27:39.221294 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m16:27:39.238785 [debug] [Thread-1 (]: SQL status: SELECT 150 in 0.023 seconds
+[0m16:27:39.319490 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.dim_agent"
+[0m16:27:39.320042 [debug] [Thread-1 (]: On model.contact_center.dim_agent: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_agent"} */
+alter table "contact_center"."public"."dim_agent__dbt_tmp" rename to "dim_agent"
+[0m16:27:39.322018 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m16:27:39.324109 [debug] [Thread-1 (]: On model.contact_center.dim_agent: COMMIT
+[0m16:27:39.324685 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.dim_agent"
+[0m16:27:39.324685 [debug] [Thread-1 (]: On model.contact_center.dim_agent: COMMIT
+[0m16:27:39.325898 [debug] [Thread-4 (]: SQL status: SELECT 6 in 0.104 seconds
+[0m16:27:39.328755 [debug] [Thread-4 (]: Using postgres connection "model.contact_center.dim_queue"
+[0m16:27:39.329294 [debug] [Thread-1 (]: SQL status: COMMIT in 0.004 seconds
+[0m16:27:39.329887 [debug] [Thread-4 (]: On model.contact_center.dim_queue: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_queue"} */
+alter table "contact_center"."public"."dim_queue__dbt_tmp" rename to "dim_queue"
+[0m16:27:39.331596 [debug] [Thread-1 (]: Applying DROP to: "contact_center"."public"."dim_agent__dbt_backup"
+[0m16:27:39.334984 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.dim_agent"
+[0m16:27:39.334984 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.003 seconds
+[0m16:27:39.335535 [debug] [Thread-1 (]: On model.contact_center.dim_agent: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_agent"} */
+drop table if exists "contact_center"."public"."dim_agent__dbt_backup" cascade
+[0m16:27:39.337324 [debug] [Thread-4 (]: On model.contact_center.dim_queue: COMMIT
+[0m16:27:39.337927 [debug] [Thread-3 (]: SQL status: SELECT 12000 in 0.118 seconds
+[0m16:27:39.337927 [debug] [Thread-4 (]: Using postgres connection "model.contact_center.dim_queue"
+[0m16:27:39.340461 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.fact_interaction"
+[0m16:27:39.341119 [debug] [Thread-1 (]: SQL status: DROP TABLE in 0.003 seconds
+[0m16:27:39.341713 [debug] [Thread-4 (]: On model.contact_center.dim_queue: COMMIT
+[0m16:27:39.342226 [debug] [Thread-2 (]: SQL status: SELECT 20000 in 0.123 seconds
+[0m16:27:39.342879 [debug] [Thread-3 (]: On model.contact_center.fact_interaction: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.fact_interaction"} */
+alter table "contact_center"."public"."fact_interaction__dbt_tmp" rename to "fact_interaction"
+[0m16:27:39.344284 [debug] [Thread-1 (]: On model.contact_center.dim_agent: Close
+[0m16:27:39.346491 [debug] [Thread-2 (]: Using postgres connection "model.contact_center.dim_customer"
+[0m16:27:39.347709 [debug] [Thread-2 (]: On model.contact_center.dim_customer: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_customer"} */
+alter table "contact_center"."public"."dim_customer__dbt_tmp" rename to "dim_customer"
+[0m16:27:39.348265 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'f521825b-ab91-4831-b9ed-ae26fac9dc90', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ECB6D5100>]}
+[0m16:27:39.349888 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.002 seconds
+[0m16:27:39.349346 [info ] [Thread-1 (]: 5 of 8 OK created sql table model public.dim_agent ............................. [[32mSELECT 150[0m in 0.18s]
+[0m16:27:39.351715 [debug] [Thread-3 (]: On model.contact_center.fact_interaction: COMMIT
+[0m16:27:39.352789 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.004 seconds
+[0m16:27:39.353392 [debug] [Thread-1 (]: Finished running node model.contact_center.dim_agent
+[0m16:27:39.353392 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.fact_interaction"
+[0m16:27:39.354038 [debug] [Thread-4 (]: SQL status: COMMIT in 0.009 seconds
+[0m16:27:39.354038 [debug] [Thread-2 (]: On model.contact_center.dim_customer: COMMIT
+[0m16:27:39.354038 [debug] [Thread-3 (]: On model.contact_center.fact_interaction: COMMIT
+[0m16:27:39.354038 [debug] [Thread-4 (]: Applying DROP to: "contact_center"."public"."dim_queue__dbt_backup"
+[0m16:27:39.354038 [debug] [Thread-2 (]: Using postgres connection "model.contact_center.dim_customer"
+[0m16:27:39.358439 [debug] [Thread-4 (]: Using postgres connection "model.contact_center.dim_queue"
+[0m16:27:39.358439 [debug] [Thread-2 (]: On model.contact_center.dim_customer: COMMIT
+[0m16:27:39.360038 [debug] [Thread-4 (]: On model.contact_center.dim_queue: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_queue"} */
+drop table if exists "contact_center"."public"."dim_queue__dbt_backup" cascade
+[0m16:27:39.362000 [debug] [Thread-3 (]: SQL status: COMMIT in 0.004 seconds
+[0m16:27:39.364994 [debug] [Thread-3 (]: Applying DROP to: "contact_center"."public"."fact_interaction__dbt_backup"
+[0m16:27:39.365641 [debug] [Thread-2 (]: SQL status: COMMIT in 0.005 seconds
+[0m16:27:39.366286 [debug] [Thread-4 (]: SQL status: DROP TABLE in 0.005 seconds
+[0m16:27:39.367441 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.fact_interaction"
+[0m16:27:39.369844 [debug] [Thread-2 (]: Applying DROP to: "contact_center"."public"."dim_customer__dbt_backup"
+[0m16:27:39.371018 [debug] [Thread-4 (]: On model.contact_center.dim_queue: Close
+[0m16:27:39.371598 [debug] [Thread-3 (]: On model.contact_center.fact_interaction: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.fact_interaction"} */
+drop table if exists "contact_center"."public"."fact_interaction__dbt_backup" cascade
+[0m16:27:39.372147 [debug] [Thread-2 (]: Using postgres connection "model.contact_center.dim_customer"
+[0m16:27:39.372726 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'f521825b-ab91-4831-b9ed-ae26fac9dc90', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ECBD20BF0>]}
+[0m16:27:39.373834 [debug] [Thread-2 (]: On model.contact_center.dim_customer: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_customer"} */
+drop table if exists "contact_center"."public"."dim_customer__dbt_backup" cascade
+[0m16:27:39.376890 [debug] [Thread-3 (]: SQL status: DROP TABLE in 0.005 seconds
+[0m16:27:39.376107 [info ] [Thread-4 (]: 6 of 8 OK created sql table model public.dim_queue ............................. [[32mSELECT 6[0m in 0.21s]
+[0m16:27:39.381407 [debug] [Thread-3 (]: On model.contact_center.fact_interaction: Close
+[0m16:27:39.382563 [debug] [Thread-2 (]: SQL status: DROP TABLE in 0.003 seconds
+[0m16:27:39.382563 [debug] [Thread-4 (]: Finished running node model.contact_center.dim_queue
+[0m16:27:39.383814 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'f521825b-ab91-4831-b9ed-ae26fac9dc90', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ECBD03A70>]}
+[0m16:27:39.385644 [debug] [Thread-2 (]: On model.contact_center.dim_customer: Close
+[0m16:27:39.387519 [info ] [Thread-3 (]: 7 of 8 OK created sql table model public.fact_interaction ...................... [[32mSELECT 12000[0m in 0.22s]
+[0m16:27:39.389466 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'f521825b-ab91-4831-b9ed-ae26fac9dc90', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ECBD03C20>]}
+[0m16:27:39.392272 [debug] [Thread-3 (]: Finished running node model.contact_center.fact_interaction
+[0m16:27:39.394676 [info ] [Thread-2 (]: 8 of 8 OK created sql table model public.dim_customer .......................... [[32mSELECT 20000[0m in 0.22s]
+[0m16:27:39.394979 [debug] [Thread-2 (]: Finished running node model.contact_center.dim_customer
+[0m16:27:39.394979 [debug] [MainThread]: On master: COMMIT
+[0m16:27:39.394979 [debug] [MainThread]: Using postgres connection "master"
+[0m16:27:39.394979 [debug] [MainThread]: On master: COMMIT
+[0m16:27:39.394979 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m16:27:39.425010 [debug] [MainThread]: SQL status: COMMIT in 0.025 seconds
+[0m16:27:39.426180 [debug] [MainThread]: On master: Close
+[0m16:27:39.428910 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m16:27:39.429548 [debug] [MainThread]: Connection 'list_contact_center' was properly closed.
+[0m16:27:39.430247 [debug] [MainThread]: Connection 'list_contact_center_public' was properly closed.
+[0m16:27:39.430247 [debug] [MainThread]: Connection 'model.contact_center.dim_agent' was properly closed.
+[0m16:27:39.430868 [debug] [MainThread]: Connection 'model.contact_center.dim_customer' was properly closed.
+[0m16:27:39.431424 [debug] [MainThread]: Connection 'model.contact_center.fact_interaction' was properly closed.
+[0m16:27:39.432032 [debug] [MainThread]: Connection 'model.contact_center.dim_queue' was properly closed.
+[0m16:27:39.433202 [info ] [MainThread]: 
+[0m16:27:39.434210 [info ] [MainThread]: Finished running 4 table models, 4 view models in 0 hours 0 minutes and 0.81 seconds (0.81s).
+[0m16:27:39.435256 [debug] [MainThread]: Command end result
+[0m16:27:39.475145 [debug] [MainThread]: Wrote artifact WritableManifest to E:\enterprise-contact-center-platform\dbt\target\manifest.json
+[0m16:27:39.479660 [debug] [MainThread]: Wrote artifact SemanticManifest to E:\enterprise-contact-center-platform\dbt\target\semantic_manifest.json
+[0m16:27:39.482658 [debug] [MainThread]: Wrote artifact OsiDocument to E:\enterprise-contact-center-platform\dbt\target\osi_document.json
+[0m16:27:39.489708 [debug] [MainThread]: Wrote artifact RunExecutionResult to E:\enterprise-contact-center-platform\dbt\target\run_results.json
+[0m16:27:39.490670 [info ] [MainThread]: 
+[0m16:27:39.491666 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m16:27:39.494146 [info ] [MainThread]: 
+[0m16:27:39.495022 [info ] [MainThread]: Done. PASS=8 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=8
+[0m16:27:39.495022 [warn ] [MainThread]: [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- MissingArgumentsPropertyInGenericTestDeprecation: 4 occurrences
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[0m16:27:39.495022 [debug] [MainThread]: Command `dbt run` succeeded at 16:27:39.495022 after 6.60 seconds
+[0m16:27:39.495022 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015EC61DBF80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015EC610A3F0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015EC8CDF140>]}
+[0m16:27:39.495022 [debug] [MainThread]: Flushing usage events
+[0m16:27:41.191778 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:28:25.872072 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002665880A1E0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026654134D40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026656A59430>]}
+
+
+============================== 16:28:25.888819 | 54a71b9b-4997-4049-9ed9-7f600178495d ==============================
+[0m16:28:25.888819 [info ] [MainThread]: Running with dbt=1.12.0
+[0m16:28:25.888819 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'target_path': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\madhu\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'invocation_command': 'dbt run --select dim_date', 'log_path': 'E:\\enterprise-contact-center-platform\\dbt\\logs'}
+[0m16:28:26.151571 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '54a71b9b-4997-4049-9ed9-7f600178495d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026658EEF560>]}
+[0m16:28:26.249568 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '54a71b9b-4997-4049-9ed9-7f600178495d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026656773560>]}
+[0m16:28:26.249568 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m16:28:26.495792 [debug] [MainThread]: checksum: 476545d40007f71f2db72b6e3563ab4f0324eec81363b6849789bb3914a1367d, vars: {}, profile: contact_center, target: dev, version: 1.12.0
+[0m16:28:26.649147 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m16:28:26.649147 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m16:28:26.649147 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m16:28:26.649147 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '54a71b9b-4997-4049-9ed9-7f600178495d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000266542F93A0>]}
+[0m16:28:26.808156 [debug] [MainThread]: Wrote artifact WritableManifest to E:\enterprise-contact-center-platform\dbt\target\manifest.json
+[0m16:28:26.808156 [debug] [MainThread]: Wrote artifact SemanticManifest to E:\enterprise-contact-center-platform\dbt\target\semantic_manifest.json
+[0m16:28:26.845960 [debug] [MainThread]: Wrote artifact OsiDocument to E:\enterprise-contact-center-platform\dbt\target\osi_document.json
+[0m16:28:26.857236 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '54a71b9b-4997-4049-9ed9-7f600178495d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000266593324E0>]}
+[0m16:28:26.857236 [info ] [MainThread]: Found 9 models, 18 data tests, 4 sources, 477 macros
+[0m16:28:26.872084 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '54a71b9b-4997-4049-9ed9-7f600178495d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002665952C8F0>]}
+[0m16:28:26.872084 [warn ] [MainThread]: [[33mWARNING[0m]: Nothing to do. Try checking your model configs and model specification args
+[0m16:28:26.872084 [debug] [MainThread]: Command end result
+[0m16:28:26.894341 [debug] [MainThread]: Wrote artifact WritableManifest to E:\enterprise-contact-center-platform\dbt\target\manifest.json
+[0m16:28:26.903732 [debug] [MainThread]: Wrote artifact SemanticManifest to E:\enterprise-contact-center-platform\dbt\target\semantic_manifest.json
+[0m16:28:26.903732 [debug] [MainThread]: Wrote artifact OsiDocument to E:\enterprise-contact-center-platform\dbt\target\osi_document.json
+[0m16:28:26.903732 [debug] [MainThread]: Wrote artifact RunExecutionResult to E:\enterprise-contact-center-platform\dbt\target\run_results.json
+[0m16:28:26.903732 [debug] [MainThread]: Command `dbt run` succeeded at 16:28:26.903732 after 1.22 seconds
+[0m16:28:26.903732 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002665899A8D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000266588C0860>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000266548D6FF0>]}
+[0m16:28:26.903732 [debug] [MainThread]: Flushing usage events
+[0m16:28:28.297637 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:29:44.618805 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000202D060B500>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000202D3BE8A70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000202D1880260>]}
+
+
+============================== 16:29:44.643630 | c05ff2a5-3411-4919-bb1b-53e811dadff2 ==============================
+[0m16:29:44.643630 [info ] [MainThread]: Running with dbt=1.12.0
+[0m16:29:44.643630 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\madhu\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'invocation_command': 'dbt ls --resource-type model', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'E:\\enterprise-contact-center-platform\\dbt\\logs'}
+[0m16:29:44.841318 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'c05ff2a5-3411-4919-bb1b-53e811dadff2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000202D5A97F80>]}
+[0m16:29:44.941300 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'c05ff2a5-3411-4919-bb1b-53e811dadff2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000202D58A4A10>]}
+[0m16:29:44.941300 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m16:29:45.203881 [debug] [MainThread]: checksum: 476545d40007f71f2db72b6e3563ab4f0324eec81363b6849789bb3914a1367d, vars: {}, profile: contact_center, target: dev, version: 1.12.0
+[0m16:29:45.360944 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m16:29:45.360944 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m16:29:45.360944 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m16:29:45.360944 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'c05ff2a5-3411-4919-bb1b-53e811dadff2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000202D5AAEFC0>]}
+[0m16:29:45.508670 [debug] [MainThread]: Wrote artifact WritableManifest to E:\enterprise-contact-center-platform\dbt\target\manifest.json
+[0m16:29:45.512679 [debug] [MainThread]: Wrote artifact SemanticManifest to E:\enterprise-contact-center-platform\dbt\target\semantic_manifest.json
+[0m16:29:45.536072 [debug] [MainThread]: Wrote artifact OsiDocument to E:\enterprise-contact-center-platform\dbt\target\osi_document.json
+[0m16:29:45.569561 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'c05ff2a5-3411-4919-bb1b-53e811dadff2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000202D655C8C0>]}
+[0m16:29:45.569561 [info ] [MainThread]: Found 9 models, 18 data tests, 4 sources, 477 macros
+[0m16:29:45.569561 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'c05ff2a5-3411-4919-bb1b-53e811dadff2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000202D6284080>]}
+[0m16:29:45.569561 [info ] [MainThread]: contact_center.marts.dim.dim_agent
+[0m16:29:45.569561 [info ] [MainThread]: contact_center.marts.dim.dim_customer
+[0m16:29:45.569561 [info ] [MainThread]: contact_center.marts.dim.dim_date
+[0m16:29:45.569561 [info ] [MainThread]: contact_center.marts.dim.dim_queue
+[0m16:29:45.569561 [info ] [MainThread]: contact_center.marts.fact.fact_interaction
+[0m16:29:45.569561 [info ] [MainThread]: contact_center.staging.stg_agents
+[0m16:29:45.569561 [info ] [MainThread]: contact_center.staging.stg_customers
+[0m16:29:45.569561 [info ] [MainThread]: contact_center.staging.stg_interactions
+[0m16:29:45.569561 [info ] [MainThread]: contact_center.staging.stg_queues
+[0m16:29:45.569561 [debug] [MainThread]: Command `dbt ls` succeeded at 16:29:45.569561 after 1.19 seconds
+[0m16:29:45.569561 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000202D060B500>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000202D3E468A0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000202D3E44500>]}
+[0m16:29:45.569561 [debug] [MainThread]: Flushing usage events
+[0m16:29:47.133749 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:30:42.899206 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BAF83D92E0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BAFAFB5580>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BAFAE64E90>]}
+
+
+============================== 16:30:42.912154 | 5650b732-0caa-4375-977d-4a6cb6e180f6 ==============================
+[0m16:30:42.912154 [info ] [MainThread]: Running with dbt=1.12.0
+[0m16:30:42.912154 [debug] [MainThread]: running dbt with arguments {'maximum_seed_size_mib': '1', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'version_check': 'True', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\madhu\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'invocation_command': 'dbt run --select dim_date', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'E:\\enterprise-contact-center-platform\\dbt\\logs'}
+[0m16:30:43.095736 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '5650b732-0caa-4375-977d-4a6cb6e180f6', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BAFCCE0650>]}
+[0m16:30:43.143495 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '5650b732-0caa-4375-977d-4a6cb6e180f6', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BAF8599AF0>]}
+[0m16:30:43.143495 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m16:30:43.383382 [debug] [MainThread]: checksum: 476545d40007f71f2db72b6e3563ab4f0324eec81363b6849789bb3914a1367d, vars: {}, profile: contact_center, target: dev, version: 1.12.0
+[0m16:30:43.516471 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 1 files changed.
+[0m16:30:43.516471 [debug] [MainThread]: Partial parsing: updated file: contact_center://models\marts\fact\fact_interaction.sql
+[0m16:30:43.516471 [debug] [MainThread]: Partial parsing: updated file: contact_center://models\marts\dim\dim_date.sql
+[0m16:30:44.104537 [warn ] [MainThread]: [[33mWARNING[0m][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+functionality
+Found top-level arguments to test `relationships` defined on 'fact_interaction'
+in package 'contact_center' (models\marts\schema.yml). Arguments to generic
+tests should be nested under the `arguments` property.
+[0m16:30:44.104537 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '5650b732-0caa-4375-977d-4a6cb6e180f6', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BAFD8B7410>]}
+[0m16:30:44.220729 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '5650b732-0caa-4375-977d-4a6cb6e180f6', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BAFCDC5430>]}
+[0m16:30:44.320743 [debug] [MainThread]: Wrote artifact WritableManifest to E:\enterprise-contact-center-platform\dbt\target\manifest.json
+[0m16:30:44.320743 [debug] [MainThread]: Wrote artifact SemanticManifest to E:\enterprise-contact-center-platform\dbt\target\semantic_manifest.json
+[0m16:30:44.359997 [debug] [MainThread]: Wrote artifact OsiDocument to E:\enterprise-contact-center-platform\dbt\target\osi_document.json
+[0m16:30:44.371802 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '5650b732-0caa-4375-977d-4a6cb6e180f6', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BAFDA1D160>]}
+[0m16:30:44.381566 [info ] [MainThread]: Found 9 models, 18 data tests, 4 sources, 477 macros
+[0m16:30:44.383581 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '5650b732-0caa-4375-977d-4a6cb6e180f6', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BAFD2C7F80>]}
+[0m16:30:44.386576 [info ] [MainThread]: 
+[0m16:30:44.386576 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m16:30:44.386576 [info ] [MainThread]: 
+[0m16:30:44.386576 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m16:30:44.386576 [debug] [ThreadPool]: Acquiring new postgres connection 'list_contact_center'
+[0m16:30:44.453953 [debug] [ThreadPool]: Using postgres connection "list_contact_center"
+[0m16:30:44.465986 [debug] [ThreadPool]: On list_contact_center: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "connection_name": "list_contact_center"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m16:30:44.465986 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:30:44.541106 [debug] [ThreadPool]: SQL status: SELECT 5 in 0.074 seconds
+[0m16:30:44.543862 [debug] [ThreadPool]: On list_contact_center: Close
+[0m16:30:44.551180 [debug] [ThreadPool]: Acquiring new postgres connection 'list_contact_center_public'
+[0m16:30:44.559059 [debug] [ThreadPool]: Using postgres connection "list_contact_center_public"
+[0m16:30:44.559730 [debug] [ThreadPool]: On list_contact_center_public: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "connection_name": "list_contact_center_public"} */
+select
+      'contact_center' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'public'
+    union all
+    select
+      'contact_center' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'public'
+    union all
+    select
+      'contact_center' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'public'
+    union all
+    select distinct
+     'contact_center' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'public'
+  
+[0m16:30:44.560702 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:30:44.606903 [debug] [ThreadPool]: SQL status: SELECT 8 in 0.046 seconds
+[0m16:30:44.609473 [debug] [ThreadPool]: On list_contact_center_public: ROLLBACK
+[0m16:30:44.612173 [debug] [ThreadPool]: On list_contact_center_public: Close
+[0m16:30:44.622659 [debug] [MainThread]: Using postgres connection "master"
+[0m16:30:44.623966 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m16:30:44.624631 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m16:30:44.654923 [debug] [MainThread]: SQL status: SELECT 4 in 0.030 seconds
+[0m16:30:44.657234 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '5650b732-0caa-4375-977d-4a6cb6e180f6', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BAFD2C4800>]}
+[0m16:30:44.657783 [debug] [MainThread]: On master: ROLLBACK
+[0m16:30:44.660110 [debug] [MainThread]: On master: COMMIT
+[0m16:30:44.660763 [debug] [MainThread]: Using postgres connection "master"
+[0m16:30:44.660763 [debug] [MainThread]: On master: COMMIT
+[0m16:30:44.664460 [debug] [MainThread]: SQL status: COMMIT in 0.003 seconds
+[0m16:30:44.665018 [debug] [MainThread]: On master: Close
+[0m16:30:44.673045 [debug] [Thread-1 (]: Began running node model.contact_center.dim_date
+[0m16:30:44.673667 [info ] [Thread-1 (]: 1 of 1 START sql table model public.dim_date ................................... [RUN]
+[0m16:30:44.674819 [debug] [Thread-1 (]: Acquiring new postgres connection 'model.contact_center.dim_date'
+[0m16:30:44.674819 [debug] [Thread-1 (]: Began compiling node model.contact_center.dim_date
+[0m16:30:44.684054 [debug] [Thread-1 (]: Writing injected SQL for node "model.contact_center.dim_date"
+[0m16:30:44.687037 [debug] [Thread-1 (]: Began executing node model.contact_center.dim_date
+[0m16:30:44.721838 [debug] [Thread-1 (]: Writing runtime sql for node "model.contact_center.dim_date"
+[0m16:30:44.721838 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.dim_date"
+[0m16:30:44.721838 [debug] [Thread-1 (]: On model.contact_center.dim_date: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_date"} */
+
+  
+    
+
+  create  table "contact_center"."public"."dim_date__dbt_tmp"
+  
+  
+    as
+  
+  (
+    with date_spine as (
+    select generate_series(
+        '2023-01-01'::date,
+        '2025-12-31'::date,
+        interval '1 day'
+    )::date as full_date
+)
+
+select
+    to_char(full_date, 'YYYYMMDD')::int as date_key,
+    full_date,
+    extract(year from full_date)::int as year,
+    extract(month from full_date)::int as month,
+    trim(to_char(full_date, 'Month')) as month_name,
+    trim(to_char(full_date, 'Day')) as day_of_week,
+    extract(isodow from full_date) in (6, 7) as is_weekend
+from date_spine
+  );
+  
+[0m16:30:44.721838 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m16:30:44.801182 [debug] [Thread-1 (]: SQL status: SELECT 1096 in 0.076 seconds
+[0m16:30:44.816921 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.dim_date"
+[0m16:30:44.817914 [debug] [Thread-1 (]: On model.contact_center.dim_date: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_date"} */
+alter table "contact_center"."public"."dim_date__dbt_tmp" rename to "dim_date"
+[0m16:30:44.820808 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.002 seconds
+[0m16:30:44.848166 [debug] [Thread-1 (]: On model.contact_center.dim_date: COMMIT
+[0m16:30:44.849246 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.dim_date"
+[0m16:30:44.849246 [debug] [Thread-1 (]: On model.contact_center.dim_date: COMMIT
+[0m16:30:44.855228 [debug] [Thread-1 (]: SQL status: COMMIT in 0.005 seconds
+[0m16:30:44.866973 [debug] [Thread-1 (]: Applying DROP to: "contact_center"."public"."dim_date__dbt_backup"
+[0m16:30:44.872964 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.dim_date"
+[0m16:30:44.872964 [debug] [Thread-1 (]: On model.contact_center.dim_date: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_date"} */
+drop table if exists "contact_center"."public"."dim_date__dbt_backup" cascade
+[0m16:30:44.879168 [debug] [Thread-1 (]: SQL status: DROP TABLE in 0.002 seconds
+[0m16:30:44.882258 [debug] [Thread-1 (]: On model.contact_center.dim_date: Close
+[0m16:30:44.885143 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '5650b732-0caa-4375-977d-4a6cb6e180f6', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BAF84C9610>]}
+[0m16:30:44.886400 [info ] [Thread-1 (]: 1 of 1 OK created sql table model public.dim_date .............................. [[32mSELECT 1096[0m in 0.21s]
+[0m16:30:44.886400 [debug] [Thread-1 (]: Finished running node model.contact_center.dim_date
+[0m16:30:44.887407 [debug] [MainThread]: On master: COMMIT
+[0m16:30:44.887407 [debug] [MainThread]: Using postgres connection "master"
+[0m16:30:44.887407 [debug] [MainThread]: On master: COMMIT
+[0m16:30:44.887407 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m16:30:44.943473 [debug] [MainThread]: SQL status: COMMIT in 0.054 seconds
+[0m16:30:44.944306 [debug] [MainThread]: On master: Close
+[0m16:30:44.945176 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m16:30:44.945820 [debug] [MainThread]: Connection 'list_contact_center' was properly closed.
+[0m16:30:44.945820 [debug] [MainThread]: Connection 'list_contact_center_public' was properly closed.
+[0m16:30:44.946835 [debug] [MainThread]: Connection 'model.contact_center.dim_date' was properly closed.
+[0m16:30:44.947998 [info ] [MainThread]: 
+[0m16:30:44.948602 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 0.56 seconds (0.56s).
+[0m16:30:44.951159 [debug] [MainThread]: Command end result
+[0m16:30:44.987415 [debug] [MainThread]: Wrote artifact WritableManifest to E:\enterprise-contact-center-platform\dbt\target\manifest.json
+[0m16:30:44.987415 [debug] [MainThread]: Wrote artifact SemanticManifest to E:\enterprise-contact-center-platform\dbt\target\semantic_manifest.json
+[0m16:30:44.987415 [debug] [MainThread]: Wrote artifact OsiDocument to E:\enterprise-contact-center-platform\dbt\target\osi_document.json
+[0m16:30:45.003067 [debug] [MainThread]: Wrote artifact RunExecutionResult to E:\enterprise-contact-center-platform\dbt\target\run_results.json
+[0m16:30:45.003067 [info ] [MainThread]: 
+[0m16:30:45.004075 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m16:30:45.004075 [info ] [MainThread]: 
+[0m16:30:45.004075 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+[0m16:30:45.004075 [warn ] [MainThread]: [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- MissingArgumentsPropertyInGenericTestDeprecation: 4 occurrences
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[0m16:30:45.004075 [debug] [MainThread]: Command `dbt run` succeeded at 16:30:45.004075 after 2.38 seconds
+[0m16:30:45.004075 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BAFCC23F20>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BAFCBD5E20>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BAFCBD7A10>]}
+[0m16:30:45.004075 [debug] [MainThread]: Flushing usage events
+[0m16:30:46.463408 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:31:16.205972 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024897AE9310>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024893F27C80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002489948E060>]}
+
+
+============================== 16:31:16.211998 | e9f5fed4-d04d-4bf7-8f86-a02fae6f6849 ==============================
+[0m16:31:16.211998 [info ] [MainThread]: Running with dbt=1.12.0
+[0m16:31:16.211998 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\madhu\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'invocation_command': 'dbt run', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'E:\\enterprise-contact-center-platform\\dbt\\logs'}
+[0m16:31:16.407791 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'e9f5fed4-d04d-4bf7-8f86-a02fae6f6849', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024899C1C7A0>]}
+[0m16:31:16.489343 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'e9f5fed4-d04d-4bf7-8f86-a02fae6f6849', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024899651130>]}
+[0m16:31:16.489343 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m16:31:16.793034 [debug] [MainThread]: checksum: 476545d40007f71f2db72b6e3563ab4f0324eec81363b6849789bb3914a1367d, vars: {}, profile: contact_center, target: dev, version: 1.12.0
+[0m16:31:16.996355 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m16:31:16.996355 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m16:31:16.996355 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m16:31:17.018277 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'e9f5fed4-d04d-4bf7-8f86-a02fae6f6849', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024899D465A0>]}
+[0m16:31:17.145429 [debug] [MainThread]: Wrote artifact WritableManifest to E:\enterprise-contact-center-platform\dbt\target\manifest.json
+[0m16:31:17.157505 [debug] [MainThread]: Wrote artifact SemanticManifest to E:\enterprise-contact-center-platform\dbt\target\semantic_manifest.json
+[0m16:31:17.188874 [debug] [MainThread]: Wrote artifact OsiDocument to E:\enterprise-contact-center-platform\dbt\target\osi_document.json
+[0m16:31:17.202088 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'e9f5fed4-d04d-4bf7-8f86-a02fae6f6849', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002489A0773E0>]}
+[0m16:31:17.202088 [info ] [MainThread]: Found 9 models, 18 data tests, 4 sources, 477 macros
+[0m16:31:17.202088 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'e9f5fed4-d04d-4bf7-8f86-a02fae6f6849', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002489A0A0BC0>]}
+[0m16:31:17.204094 [info ] [MainThread]: 
+[0m16:31:17.204094 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m16:31:17.204094 [info ] [MainThread]: 
+[0m16:31:17.204094 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m16:31:17.208635 [debug] [ThreadPool]: Acquiring new postgres connection 'list_contact_center'
+[0m16:31:17.272073 [debug] [ThreadPool]: Using postgres connection "list_contact_center"
+[0m16:31:17.272073 [debug] [ThreadPool]: On list_contact_center: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "connection_name": "list_contact_center"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m16:31:17.272073 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:31:17.319762 [debug] [ThreadPool]: SQL status: SELECT 5 in 0.046 seconds
+[0m16:31:17.322301 [debug] [ThreadPool]: On list_contact_center: Close
+[0m16:31:17.326535 [debug] [ThreadPool]: Acquiring new postgres connection 'list_contact_center_public'
+[0m16:31:17.333917 [debug] [ThreadPool]: Using postgres connection "list_contact_center_public"
+[0m16:31:17.333917 [debug] [ThreadPool]: On list_contact_center_public: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "connection_name": "list_contact_center_public"} */
+select
+      'contact_center' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'public'
+    union all
+    select
+      'contact_center' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'public'
+    union all
+    select
+      'contact_center' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'public'
+    union all
+    select distinct
+     'contact_center' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'public'
+  
+[0m16:31:17.333917 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:31:17.379402 [debug] [ThreadPool]: SQL status: SELECT 9 in 0.042 seconds
+[0m16:31:17.381447 [debug] [ThreadPool]: On list_contact_center_public: ROLLBACK
+[0m16:31:17.384897 [debug] [ThreadPool]: On list_contact_center_public: Close
+[0m16:31:17.390988 [debug] [MainThread]: Using postgres connection "master"
+[0m16:31:17.395915 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m16:31:17.395915 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m16:31:17.444458 [debug] [MainThread]: SQL status: SELECT 4 in 0.048 seconds
+[0m16:31:17.446756 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'e9f5fed4-d04d-4bf7-8f86-a02fae6f6849', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024899C1F650>]}
+[0m16:31:17.447462 [debug] [MainThread]: On master: ROLLBACK
+[0m16:31:17.449938 [debug] [MainThread]: On master: COMMIT
+[0m16:31:17.451179 [debug] [MainThread]: Using postgres connection "master"
+[0m16:31:17.451179 [debug] [MainThread]: On master: COMMIT
+[0m16:31:17.455192 [debug] [MainThread]: SQL status: COMMIT in 0.003 seconds
+[0m16:31:17.456478 [debug] [MainThread]: On master: Close
+[0m16:31:17.463556 [debug] [Thread-1 (]: Began running node model.contact_center.dim_date
+[0m16:31:17.464868 [debug] [Thread-2 (]: Began running node model.contact_center.stg_agents
+[0m16:31:17.464223 [info ] [Thread-1 (]: 1 of 9 START sql table model public.dim_date ................................... [RUN]
+[0m16:31:17.464868 [debug] [Thread-3 (]: Began running node model.contact_center.stg_customers
+[0m16:31:17.466165 [debug] [Thread-4 (]: Began running node model.contact_center.stg_interactions
+[0m16:31:17.466679 [debug] [Thread-1 (]: Acquiring new postgres connection 'model.contact_center.dim_date'
+[0m16:31:17.465546 [info ] [Thread-2 (]: 2 of 9 START sql view model public.stg_agents .................................. [RUN]
+[0m16:31:17.467264 [info ] [Thread-3 (]: 3 of 9 START sql view model public.stg_customers ............................... [RUN]
+[0m16:31:17.467903 [debug] [Thread-1 (]: Began compiling node model.contact_center.dim_date
+[0m16:31:17.467903 [info ] [Thread-4 (]: 4 of 9 START sql view model public.stg_interactions ............................ [RUN]
+[0m16:31:17.469849 [debug] [Thread-2 (]: Acquiring new postgres connection 'model.contact_center.stg_agents'
+[0m16:31:17.470518 [debug] [Thread-3 (]: Acquiring new postgres connection 'model.contact_center.stg_customers'
+[0m16:31:17.471710 [debug] [Thread-1 (]: Writing injected SQL for node "model.contact_center.dim_date"
+[0m16:31:17.475764 [debug] [Thread-4 (]: Acquiring new postgres connection 'model.contact_center.stg_interactions'
+[0m16:31:17.475764 [debug] [Thread-2 (]: Began compiling node model.contact_center.stg_agents
+[0m16:31:17.475764 [debug] [Thread-3 (]: Began compiling node model.contact_center.stg_customers
+[0m16:31:17.475764 [debug] [Thread-4 (]: Began compiling node model.contact_center.stg_interactions
+[0m16:31:17.475764 [debug] [Thread-2 (]: Writing injected SQL for node "model.contact_center.stg_agents"
+[0m16:31:17.529947 [debug] [Thread-3 (]: Writing injected SQL for node "model.contact_center.stg_customers"
+[0m16:31:17.529947 [debug] [Thread-4 (]: Writing injected SQL for node "model.contact_center.stg_interactions"
+[0m16:31:17.529947 [debug] [Thread-1 (]: Began executing node model.contact_center.dim_date
+[0m16:31:17.529947 [debug] [Thread-2 (]: Began executing node model.contact_center.stg_agents
+[0m16:31:17.539868 [debug] [Thread-3 (]: Began executing node model.contact_center.stg_customers
+[0m16:31:17.572141 [debug] [Thread-2 (]: Writing runtime sql for node "model.contact_center.stg_agents"
+[0m16:31:17.578001 [debug] [Thread-1 (]: Writing runtime sql for node "model.contact_center.dim_date"
+[0m16:31:17.578001 [debug] [Thread-3 (]: Writing runtime sql for node "model.contact_center.stg_customers"
+[0m16:31:17.578001 [debug] [Thread-4 (]: Began executing node model.contact_center.stg_interactions
+[0m16:31:17.587913 [debug] [Thread-4 (]: Writing runtime sql for node "model.contact_center.stg_interactions"
+[0m16:31:17.589922 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.dim_date"
+[0m16:31:17.589922 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.stg_customers"
+[0m16:31:17.589922 [debug] [Thread-2 (]: Using postgres connection "model.contact_center.stg_agents"
+[0m16:31:17.589922 [debug] [Thread-1 (]: On model.contact_center.dim_date: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_date"} */
+
+  
+    
+
+  create  table "contact_center"."public"."dim_date__dbt_tmp"
+  
+  
+    as
+  
+  (
+    with date_spine as (
+    select generate_series(
+        '2023-01-01'::date,
+        '2025-12-31'::date,
+        interval '1 day'
+    )::date as full_date
+)
+
+select
+    to_char(full_date, 'YYYYMMDD')::int as date_key,
+    full_date,
+    extract(year from full_date)::int as year,
+    extract(month from full_date)::int as month,
+    trim(to_char(full_date, 'Month')) as month_name,
+    trim(to_char(full_date, 'Day')) as day_of_week,
+    extract(isodow from full_date) in (6, 7) as is_weekend
+from date_spine
+  );
+  
+[0m16:31:17.589922 [debug] [Thread-4 (]: Using postgres connection "model.contact_center.stg_interactions"
+[0m16:31:17.589922 [debug] [Thread-3 (]: On model.contact_center.stg_customers: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_customers"} */
+
+  create view "contact_center"."public"."stg_customers__dbt_tmp"
+    
+    
+  as (
+    select
+    customer_id,
+    account_type,
+    account_tenure_months,
+    region
+from "contact_center"."staging"."customers"
+  );
+[0m16:31:17.589922 [debug] [Thread-2 (]: On model.contact_center.stg_agents: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_agents"} */
+
+  create view "contact_center"."public"."stg_agents__dbt_tmp"
+    
+    
+  as (
+    select
+    agent_id,
+    agent_name,
+    team,
+    tenure_months,
+    hire_date
+from "contact_center"."staging"."agents"
+  );
+[0m16:31:17.589922 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m16:31:17.589922 [debug] [Thread-4 (]: On model.contact_center.stg_interactions: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_interactions"} */
+
+  create view "contact_center"."public"."stg_interactions__dbt_tmp"
+    
+    
+  as (
+    select
+    interaction_id,
+    interaction_type,
+    date_key,
+    agent_id,
+    customer_id,
+    queue_id,
+    talk_time_seconds,
+    hold_time_seconds,
+    wrap_time_seconds,
+    handle_time_seconds,
+    resolution_status,
+    csat_score,
+    fraud_flag,
+    sla_breached,
+    created_at
+from "contact_center"."staging"."fact_interaction"
+  );
+[0m16:31:17.589922 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m16:31:17.589922 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m16:31:17.589922 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m16:31:17.615123 [debug] [Thread-3 (]: SQL status: CREATE VIEW in 0.022 seconds
+[0m16:31:17.615732 [debug] [Thread-4 (]: SQL status: CREATE VIEW in 0.022 seconds
+[0m16:31:17.620763 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.stg_customers"
+[0m16:31:17.621488 [debug] [Thread-1 (]: SQL status: SELECT 1096 in 0.029 seconds
+[0m16:31:17.623772 [debug] [Thread-4 (]: Using postgres connection "model.contact_center.stg_interactions"
+[0m16:31:17.623772 [debug] [Thread-3 (]: On model.contact_center.stg_customers: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_customers"} */
+alter table "contact_center"."public"."stg_customers" rename to "stg_customers__dbt_backup"
+[0m16:31:17.628963 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.dim_date"
+[0m16:31:17.630408 [debug] [Thread-4 (]: On model.contact_center.stg_interactions: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_interactions"} */
+alter table "contact_center"."public"."stg_interactions" rename to "stg_interactions__dbt_backup"
+[0m16:31:17.630975 [debug] [Thread-1 (]: On model.contact_center.dim_date: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_date"} */
+alter table "contact_center"."public"."dim_date" rename to "dim_date__dbt_backup"
+[0m16:31:17.631687 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m16:31:17.632221 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m16:31:17.632769 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m16:31:17.632769 [debug] [Thread-2 (]: SQL status: CREATE VIEW in 0.040 seconds
+[0m16:31:17.635083 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.stg_customers"
+[0m16:31:17.637310 [debug] [Thread-4 (]: Using postgres connection "model.contact_center.stg_interactions"
+[0m16:31:17.639066 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.dim_date"
+[0m16:31:17.640882 [debug] [Thread-2 (]: Using postgres connection "model.contact_center.stg_agents"
+[0m16:31:17.640882 [debug] [Thread-3 (]: On model.contact_center.stg_customers: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_customers"} */
+alter table "contact_center"."public"."stg_customers__dbt_tmp" rename to "stg_customers"
+[0m16:31:17.641451 [debug] [Thread-4 (]: On model.contact_center.stg_interactions: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_interactions"} */
+alter table "contact_center"."public"."stg_interactions__dbt_tmp" rename to "stg_interactions"
+[0m16:31:17.642029 [debug] [Thread-1 (]: On model.contact_center.dim_date: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_date"} */
+alter table "contact_center"."public"."dim_date__dbt_tmp" rename to "dim_date"
+[0m16:31:17.642029 [debug] [Thread-2 (]: On model.contact_center.stg_agents: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_agents"} */
+alter table "contact_center"."public"."stg_agents" rename to "stg_agents__dbt_backup"
+[0m16:31:17.643896 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m16:31:17.650767 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.008 seconds
+[0m16:31:17.650767 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.009 seconds
+[0m16:31:17.650767 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.009 seconds
+[0m16:31:17.663164 [debug] [Thread-1 (]: On model.contact_center.dim_date: COMMIT
+[0m16:31:17.667255 [debug] [Thread-4 (]: On model.contact_center.stg_interactions: COMMIT
+[0m16:31:17.667255 [debug] [Thread-3 (]: On model.contact_center.stg_customers: COMMIT
+[0m16:31:17.667255 [debug] [Thread-2 (]: Using postgres connection "model.contact_center.stg_agents"
+[0m16:31:17.667255 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.dim_date"
+[0m16:31:17.667255 [debug] [Thread-4 (]: Using postgres connection "model.contact_center.stg_interactions"
+[0m16:31:17.667255 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.stg_customers"
+[0m16:31:17.667255 [debug] [Thread-2 (]: On model.contact_center.stg_agents: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_agents"} */
+alter table "contact_center"."public"."stg_agents__dbt_tmp" rename to "stg_agents"
+[0m16:31:17.667255 [debug] [Thread-1 (]: On model.contact_center.dim_date: COMMIT
+[0m16:31:17.667255 [debug] [Thread-4 (]: On model.contact_center.stg_interactions: COMMIT
+[0m16:31:17.667255 [debug] [Thread-3 (]: On model.contact_center.stg_customers: COMMIT
+[0m16:31:17.677765 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.002 seconds
+[0m16:31:17.680899 [debug] [Thread-2 (]: On model.contact_center.stg_agents: COMMIT
+[0m16:31:17.681547 [debug] [Thread-1 (]: SQL status: COMMIT in 0.006 seconds
+[0m16:31:17.681547 [debug] [Thread-3 (]: SQL status: COMMIT in 0.006 seconds
+[0m16:31:17.682260 [debug] [Thread-4 (]: SQL status: COMMIT in 0.006 seconds
+[0m16:31:17.682260 [debug] [Thread-2 (]: Using postgres connection "model.contact_center.stg_agents"
+[0m16:31:17.689378 [debug] [Thread-1 (]: Applying DROP to: "contact_center"."public"."dim_date__dbt_backup"
+[0m16:31:17.690705 [debug] [Thread-3 (]: Applying DROP to: "contact_center"."public"."stg_customers__dbt_backup"
+[0m16:31:17.691397 [debug] [Thread-4 (]: Applying DROP to: "contact_center"."public"."stg_interactions__dbt_backup"
+[0m16:31:17.691397 [debug] [Thread-2 (]: On model.contact_center.stg_agents: COMMIT
+[0m16:31:17.691397 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.dim_date"
+[0m16:31:17.698798 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.stg_customers"
+[0m16:31:17.698798 [debug] [Thread-4 (]: Using postgres connection "model.contact_center.stg_interactions"
+[0m16:31:17.698798 [debug] [Thread-1 (]: On model.contact_center.dim_date: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_date"} */
+drop table if exists "contact_center"."public"."dim_date__dbt_backup" cascade
+[0m16:31:17.702859 [debug] [Thread-3 (]: On model.contact_center.stg_customers: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_customers"} */
+drop view if exists "contact_center"."public"."stg_customers__dbt_backup" cascade
+[0m16:31:17.702859 [debug] [Thread-4 (]: On model.contact_center.stg_interactions: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_interactions"} */
+drop view if exists "contact_center"."public"."stg_interactions__dbt_backup" cascade
+[0m16:31:17.704518 [debug] [Thread-2 (]: SQL status: COMMIT in 0.003 seconds
+[0m16:31:17.705212 [debug] [Thread-2 (]: Applying DROP to: "contact_center"."public"."stg_agents__dbt_backup"
+[0m16:31:17.705212 [debug] [Thread-2 (]: Using postgres connection "model.contact_center.stg_agents"
+[0m16:31:17.705212 [debug] [Thread-2 (]: On model.contact_center.stg_agents: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_agents"} */
+drop view if exists "contact_center"."public"."stg_agents__dbt_backup" cascade
+[0m16:31:17.708750 [debug] [Thread-3 (]: SQL status: DROP VIEW in 0.005 seconds
+[0m16:31:17.711430 [debug] [Thread-3 (]: On model.contact_center.stg_customers: Close
+[0m16:31:17.711430 [debug] [Thread-1 (]: SQL status: DROP TABLE in 0.008 seconds
+[0m16:31:17.712074 [debug] [Thread-4 (]: SQL status: DROP VIEW in 0.009 seconds
+[0m16:31:17.712658 [debug] [Thread-2 (]: SQL status: DROP VIEW in 0.005 seconds
+[0m16:31:17.713896 [debug] [Thread-1 (]: On model.contact_center.dim_date: Close
+[0m16:31:17.716352 [debug] [Thread-4 (]: On model.contact_center.stg_interactions: Close
+[0m16:31:17.717645 [debug] [Thread-2 (]: On model.contact_center.stg_agents: Close
+[0m16:31:17.719161 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'e9f5fed4-d04d-4bf7-8f86-a02fae6f6849', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024894EB9700>]}
+[0m16:31:17.719667 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'e9f5fed4-d04d-4bf7-8f86-a02fae6f6849', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024899DBE1E0>]}
+[0m16:31:17.720850 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'e9f5fed4-d04d-4bf7-8f86-a02fae6f6849', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002489A55CE90>]}
+[0m16:31:17.721392 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'e9f5fed4-d04d-4bf7-8f86-a02fae6f6849', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000248973DF440>]}
+[0m16:31:17.720850 [info ] [Thread-3 (]: 3 of 9 OK created sql view model public.stg_customers .......................... [[32mCREATE VIEW[0m in 0.24s]
+[0m16:31:17.721896 [info ] [Thread-1 (]: 1 of 9 OK created sql table model public.dim_date .............................. [[32mSELECT 1096[0m in 0.25s]
+[0m16:31:17.722664 [info ] [Thread-4 (]: 4 of 9 OK created sql view model public.stg_interactions ....................... [[32mCREATE VIEW[0m in 0.24s]
+[0m16:31:17.723954 [debug] [Thread-3 (]: Finished running node model.contact_center.stg_customers
+[0m16:31:17.723299 [info ] [Thread-2 (]: 2 of 9 OK created sql view model public.stg_agents ............................. [[32mCREATE VIEW[0m in 0.25s]
+[0m16:31:17.724580 [debug] [Thread-1 (]: Finished running node model.contact_center.dim_date
+[0m16:31:17.725130 [debug] [Thread-4 (]: Finished running node model.contact_center.stg_interactions
+[0m16:31:17.725811 [debug] [Thread-3 (]: Began running node model.contact_center.stg_queues
+[0m16:31:17.726481 [debug] [Thread-2 (]: Finished running node model.contact_center.stg_agents
+[0m16:31:17.727048 [debug] [Thread-1 (]: Began running node model.contact_center.dim_customer
+[0m16:31:17.727048 [debug] [Thread-4 (]: Began running node model.contact_center.fact_interaction
+[0m16:31:17.727048 [debug] [Thread-2 (]: Began running node model.contact_center.dim_agent
+[0m16:31:17.727048 [info ] [Thread-3 (]: 5 of 9 START sql view model public.stg_queues .................................. [RUN]
+[0m16:31:17.727048 [info ] [Thread-1 (]: 6 of 9 START sql table model public.dim_customer ............................... [RUN]
+[0m16:31:17.727048 [info ] [Thread-4 (]: 7 of 9 START sql table model public.fact_interaction ........................... [RUN]
+[0m16:31:17.730408 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.contact_center.stg_customers, now model.contact_center.stg_queues)
+[0m16:31:17.727048 [info ] [Thread-2 (]: 8 of 9 START sql table model public.dim_agent .................................. [RUN]
+[0m16:31:17.730408 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.contact_center.dim_date, now model.contact_center.dim_customer)
+[0m16:31:17.730408 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly model.contact_center.stg_interactions, now model.contact_center.fact_interaction)
+[0m16:31:17.730408 [debug] [Thread-3 (]: Began compiling node model.contact_center.stg_queues
+[0m16:31:17.730408 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.contact_center.stg_agents, now model.contact_center.dim_agent)
+[0m16:31:17.730408 [debug] [Thread-1 (]: Began compiling node model.contact_center.dim_customer
+[0m16:31:17.730408 [debug] [Thread-4 (]: Began compiling node model.contact_center.fact_interaction
+[0m16:31:17.730408 [debug] [Thread-3 (]: Writing injected SQL for node "model.contact_center.stg_queues"
+[0m16:31:17.730408 [debug] [Thread-2 (]: Began compiling node model.contact_center.dim_agent
+[0m16:31:17.736742 [debug] [Thread-1 (]: Writing injected SQL for node "model.contact_center.dim_customer"
+[0m16:31:17.736742 [debug] [Thread-4 (]: Writing injected SQL for node "model.contact_center.fact_interaction"
+[0m16:31:17.736742 [debug] [Thread-2 (]: Writing injected SQL for node "model.contact_center.dim_agent"
+[0m16:31:17.741922 [debug] [Thread-3 (]: Began executing node model.contact_center.stg_queues
+[0m16:31:17.746244 [debug] [Thread-3 (]: Writing runtime sql for node "model.contact_center.stg_queues"
+[0m16:31:17.746244 [debug] [Thread-1 (]: Began executing node model.contact_center.dim_customer
+[0m16:31:17.746244 [debug] [Thread-4 (]: Began executing node model.contact_center.fact_interaction
+[0m16:31:17.746244 [debug] [Thread-2 (]: Began executing node model.contact_center.dim_agent
+[0m16:31:17.751295 [debug] [Thread-1 (]: Writing runtime sql for node "model.contact_center.dim_customer"
+[0m16:31:17.751295 [debug] [Thread-4 (]: Writing runtime sql for node "model.contact_center.fact_interaction"
+[0m16:31:17.751295 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.stg_queues"
+[0m16:31:17.751295 [debug] [Thread-2 (]: Writing runtime sql for node "model.contact_center.dim_agent"
+[0m16:31:17.751295 [debug] [Thread-3 (]: On model.contact_center.stg_queues: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_queues"} */
+
+  create view "contact_center"."public"."stg_queues__dbt_tmp"
+    
+    
+  as (
+    select
+    queue_id,
+    queue_name,
+    sla_threshold_seconds
+from "contact_center"."staging"."queues"
+  );
+[0m16:31:17.751295 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m16:31:17.762060 [debug] [Thread-4 (]: Using postgres connection "model.contact_center.fact_interaction"
+[0m16:31:17.762060 [debug] [Thread-4 (]: On model.contact_center.fact_interaction: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.fact_interaction"} */
+
+  
+    
+
+  create  table "contact_center"."public"."fact_interaction__dbt_tmp"
+  
+  
+    as
+  
+  (
+    select
+    interaction_id,
+    interaction_type,
+    date_key,
+    agent_id,
+    customer_id,
+    queue_id,
+    talk_time_seconds,
+    hold_time_seconds,
+    wrap_time_seconds,
+    handle_time_seconds,
+    resolution_status,
+    csat_score,
+    fraud_flag,
+    sla_breached,
+    created_at
+from "contact_center"."public"."stg_interactions"
+  );
+  
+[0m16:31:17.764488 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m16:31:17.766007 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.dim_customer"
+[0m16:31:17.766660 [debug] [Thread-2 (]: Using postgres connection "model.contact_center.dim_agent"
+[0m16:31:17.769401 [debug] [Thread-1 (]: On model.contact_center.dim_customer: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_customer"} */
+
+  
+    
+
+  create  table "contact_center"."public"."dim_customer__dbt_tmp"
+  
+  
+    as
+  
+  (
+    select
+    customer_id,
+    account_type,
+    account_tenure_months,
+    region
+from "contact_center"."public"."stg_customers"
+  );
+  
+[0m16:31:17.770998 [debug] [Thread-2 (]: On model.contact_center.dim_agent: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_agent"} */
+
+  
+    
+
+  create  table "contact_center"."public"."dim_agent__dbt_tmp"
+  
+  
+    as
+  
+  (
+    select
+    agent_id,
+    agent_name,
+    team,
+    tenure_months,
+    hire_date
+from "contact_center"."public"."stg_agents"
+  );
+  
+[0m16:31:17.772380 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:31:17.775522 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:31:17.798877 [debug] [Thread-3 (]: SQL status: CREATE VIEW in 0.037 seconds
+[0m16:31:17.802482 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.stg_queues"
+[0m16:31:17.803089 [debug] [Thread-3 (]: On model.contact_center.stg_queues: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_queues"} */
+alter table "contact_center"."public"."stg_queues" rename to "stg_queues__dbt_backup"
+[0m16:31:17.806399 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.003 seconds
+[0m16:31:17.809240 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.stg_queues"
+[0m16:31:17.810443 [debug] [Thread-3 (]: On model.contact_center.stg_queues: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_queues"} */
+alter table "contact_center"."public"."stg_queues__dbt_tmp" rename to "stg_queues"
+[0m16:31:17.813281 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.002 seconds
+[0m16:31:17.815905 [debug] [Thread-3 (]: On model.contact_center.stg_queues: COMMIT
+[0m16:31:17.816544 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.stg_queues"
+[0m16:31:17.816544 [debug] [Thread-3 (]: On model.contact_center.stg_queues: COMMIT
+[0m16:31:17.817992 [debug] [Thread-4 (]: SQL status: SELECT 12000 in 0.054 seconds
+[0m16:31:17.821101 [debug] [Thread-4 (]: Using postgres connection "model.contact_center.fact_interaction"
+[0m16:31:17.821739 [debug] [Thread-2 (]: SQL status: SELECT 150 in 0.046 seconds
+[0m16:31:17.822355 [debug] [Thread-4 (]: On model.contact_center.fact_interaction: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.fact_interaction"} */
+alter table "contact_center"."public"."fact_interaction" rename to "fact_interaction__dbt_backup"
+[0m16:31:17.824409 [debug] [Thread-2 (]: Using postgres connection "model.contact_center.dim_agent"
+[0m16:31:17.824409 [debug] [Thread-3 (]: SQL status: COMMIT in 0.008 seconds
+[0m16:31:17.824409 [debug] [Thread-2 (]: On model.contact_center.dim_agent: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_agent"} */
+alter table "contact_center"."public"."dim_agent" rename to "dim_agent__dbt_backup"
+[0m16:31:17.827839 [debug] [Thread-3 (]: Applying DROP to: "contact_center"."public"."stg_queues__dbt_backup"
+[0m16:31:17.828464 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.003 seconds
+[0m16:31:17.829070 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.stg_queues"
+[0m16:31:17.831875 [debug] [Thread-4 (]: Using postgres connection "model.contact_center.fact_interaction"
+[0m16:31:17.832485 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.004 seconds
+[0m16:31:17.833116 [debug] [Thread-3 (]: On model.contact_center.stg_queues: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.stg_queues"} */
+drop view if exists "contact_center"."public"."stg_queues__dbt_backup" cascade
+[0m16:31:17.833676 [debug] [Thread-4 (]: On model.contact_center.fact_interaction: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.fact_interaction"} */
+alter table "contact_center"."public"."fact_interaction__dbt_tmp" rename to "fact_interaction"
+[0m16:31:17.834246 [debug] [Thread-1 (]: SQL status: SELECT 20000 in 0.061 seconds
+[0m16:31:17.836127 [debug] [Thread-2 (]: Using postgres connection "model.contact_center.dim_agent"
+[0m16:31:17.839038 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.dim_customer"
+[0m16:31:17.839550 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.003 seconds
+[0m16:31:17.840169 [debug] [Thread-2 (]: On model.contact_center.dim_agent: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_agent"} */
+alter table "contact_center"."public"."dim_agent__dbt_tmp" rename to "dim_agent"
+[0m16:31:17.840804 [debug] [Thread-1 (]: On model.contact_center.dim_customer: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_customer"} */
+alter table "contact_center"."public"."dim_customer" rename to "dim_customer__dbt_backup"
+[0m16:31:17.842980 [debug] [Thread-4 (]: On model.contact_center.fact_interaction: COMMIT
+[0m16:31:17.843496 [debug] [Thread-3 (]: SQL status: DROP VIEW in 0.007 seconds
+[0m16:31:17.843496 [debug] [Thread-4 (]: Using postgres connection "model.contact_center.fact_interaction"
+[0m16:31:17.845443 [debug] [Thread-3 (]: On model.contact_center.stg_queues: Close
+[0m16:31:17.845963 [debug] [Thread-4 (]: On model.contact_center.fact_interaction: COMMIT
+[0m16:31:17.847215 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.003 seconds
+[0m16:31:17.847810 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.004 seconds
+[0m16:31:17.848423 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'e9f5fed4-d04d-4bf7-8f86-a02fae6f6849', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024899DBE060>]}
+[0m16:31:17.850908 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.dim_customer"
+[0m16:31:17.851512 [debug] [Thread-4 (]: SQL status: COMMIT in 0.003 seconds
+[0m16:31:17.853434 [debug] [Thread-2 (]: On model.contact_center.dim_agent: COMMIT
+[0m16:31:17.855079 [debug] [Thread-1 (]: On model.contact_center.dim_customer: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_customer"} */
+alter table "contact_center"."public"."dim_customer__dbt_tmp" rename to "dim_customer"
+[0m16:31:17.854555 [info ] [Thread-3 (]: 5 of 9 OK created sql view model public.stg_queues ............................. [[32mCREATE VIEW[0m in 0.12s]
+[0m16:31:17.857741 [debug] [Thread-4 (]: Applying DROP to: "contact_center"."public"."fact_interaction__dbt_backup"
+[0m16:31:17.858364 [debug] [Thread-2 (]: Using postgres connection "model.contact_center.dim_agent"
+[0m16:31:17.859011 [debug] [Thread-3 (]: Finished running node model.contact_center.stg_queues
+[0m16:31:17.860212 [debug] [Thread-4 (]: Using postgres connection "model.contact_center.fact_interaction"
+[0m16:31:17.860212 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.002 seconds
+[0m16:31:17.860815 [debug] [Thread-2 (]: On model.contact_center.dim_agent: COMMIT
+[0m16:31:17.861430 [debug] [Thread-4 (]: On model.contact_center.fact_interaction: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.fact_interaction"} */
+drop table if exists "contact_center"."public"."fact_interaction__dbt_backup" cascade
+[0m16:31:17.861989 [debug] [Thread-3 (]: Began running node model.contact_center.dim_queue
+[0m16:31:17.862620 [debug] [Thread-1 (]: On model.contact_center.dim_customer: COMMIT
+[0m16:31:17.864910 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.dim_customer"
+[0m16:31:17.864910 [info ] [Thread-3 (]: 9 of 9 START sql table model public.dim_queue .................................. [RUN]
+[0m16:31:17.865416 [debug] [Thread-1 (]: On model.contact_center.dim_customer: COMMIT
+[0m16:31:17.865416 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.contact_center.stg_queues, now model.contact_center.dim_queue)
+[0m16:31:17.865416 [debug] [Thread-3 (]: Began compiling node model.contact_center.dim_queue
+[0m16:31:17.871783 [debug] [Thread-3 (]: Writing injected SQL for node "model.contact_center.dim_queue"
+[0m16:31:17.872410 [debug] [Thread-4 (]: SQL status: DROP TABLE in 0.008 seconds
+[0m16:31:17.873079 [debug] [Thread-2 (]: SQL status: COMMIT in 0.009 seconds
+[0m16:31:17.873079 [debug] [Thread-1 (]: SQL status: COMMIT in 0.006 seconds
+[0m16:31:17.875132 [debug] [Thread-4 (]: On model.contact_center.fact_interaction: Close
+[0m16:31:17.876559 [debug] [Thread-2 (]: Applying DROP to: "contact_center"."public"."dim_agent__dbt_backup"
+[0m16:31:17.880333 [debug] [Thread-1 (]: Applying DROP to: "contact_center"."public"."dim_customer__dbt_backup"
+[0m16:31:17.880333 [debug] [Thread-3 (]: Began executing node model.contact_center.dim_queue
+[0m16:31:17.881720 [debug] [Thread-2 (]: Using postgres connection "model.contact_center.dim_agent"
+[0m16:31:17.882332 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'e9f5fed4-d04d-4bf7-8f86-a02fae6f6849', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002489A626CC0>]}
+[0m16:31:17.882940 [debug] [Thread-1 (]: Using postgres connection "model.contact_center.dim_customer"
+[0m16:31:17.888259 [debug] [Thread-3 (]: Writing runtime sql for node "model.contact_center.dim_queue"
+[0m16:31:17.888850 [debug] [Thread-2 (]: On model.contact_center.dim_agent: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_agent"} */
+drop table if exists "contact_center"."public"."dim_agent__dbt_backup" cascade
+[0m16:31:17.890114 [debug] [Thread-1 (]: On model.contact_center.dim_customer: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_customer"} */
+drop table if exists "contact_center"."public"."dim_customer__dbt_backup" cascade
+[0m16:31:17.889466 [info ] [Thread-4 (]: 7 of 9 OK created sql table model public.fact_interaction ...................... [[32mSELECT 12000[0m in 0.15s]
+[0m16:31:17.891342 [debug] [Thread-4 (]: Finished running node model.contact_center.fact_interaction
+[0m16:31:17.893202 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.dim_queue"
+[0m16:31:17.893827 [debug] [Thread-3 (]: On model.contact_center.dim_queue: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_queue"} */
+
+  
+    
+
+  create  table "contact_center"."public"."dim_queue__dbt_tmp"
+  
+  
+    as
+  
+  (
+    select
+    queue_id,
+    queue_name,
+    sla_threshold_seconds
+from "contact_center"."public"."stg_queues"
+  );
+  
+[0m16:31:17.894512 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m16:31:17.896462 [debug] [Thread-2 (]: SQL status: DROP TABLE in 0.005 seconds
+[0m16:31:17.899227 [debug] [Thread-2 (]: On model.contact_center.dim_agent: Close
+[0m16:31:17.899870 [debug] [Thread-1 (]: SQL status: DROP TABLE in 0.008 seconds
+[0m16:31:17.901323 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'e9f5fed4-d04d-4bf7-8f86-a02fae6f6849', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002489A615CD0>]}
+[0m16:31:17.903639 [debug] [Thread-1 (]: On model.contact_center.dim_customer: Close
+[0m16:31:17.904183 [info ] [Thread-2 (]: 8 of 9 OK created sql table model public.dim_agent ............................. [[32mSELECT 150[0m in 0.17s]
+[0m16:31:17.905249 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'e9f5fed4-d04d-4bf7-8f86-a02fae6f6849', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002489A6158E0>]}
+[0m16:31:17.906432 [debug] [Thread-2 (]: Finished running node model.contact_center.dim_agent
+[0m16:31:17.906997 [info ] [Thread-1 (]: 6 of 9 OK created sql table model public.dim_customer .......................... [[32mSELECT 20000[0m in 0.17s]
+[0m16:31:17.908087 [debug] [Thread-1 (]: Finished running node model.contact_center.dim_customer
+[0m16:31:17.935344 [debug] [Thread-3 (]: SQL status: SELECT 6 in 0.041 seconds
+[0m16:31:17.937714 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.dim_queue"
+[0m16:31:17.937714 [debug] [Thread-3 (]: On model.contact_center.dim_queue: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_queue"} */
+alter table "contact_center"."public"."dim_queue" rename to "dim_queue__dbt_backup"
+[0m16:31:17.939523 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m16:31:17.941955 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.dim_queue"
+[0m16:31:17.941955 [debug] [Thread-3 (]: On model.contact_center.dim_queue: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_queue"} */
+alter table "contact_center"."public"."dim_queue__dbt_tmp" rename to "dim_queue"
+[0m16:31:17.944469 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.002 seconds
+[0m16:31:17.948031 [debug] [Thread-3 (]: On model.contact_center.dim_queue: COMMIT
+[0m16:31:17.948031 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.dim_queue"
+[0m16:31:17.948031 [debug] [Thread-3 (]: On model.contact_center.dim_queue: COMMIT
+[0m16:31:17.952579 [debug] [Thread-3 (]: SQL status: COMMIT in 0.003 seconds
+[0m16:31:17.955647 [debug] [Thread-3 (]: Applying DROP to: "contact_center"."public"."dim_queue__dbt_backup"
+[0m16:31:17.956312 [debug] [Thread-3 (]: Using postgres connection "model.contact_center.dim_queue"
+[0m16:31:17.957040 [debug] [Thread-3 (]: On model.contact_center.dim_queue: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "model.contact_center.dim_queue"} */
+drop table if exists "contact_center"."public"."dim_queue__dbt_backup" cascade
+[0m16:31:17.961251 [debug] [Thread-3 (]: SQL status: DROP TABLE in 0.004 seconds
+[0m16:31:17.963736 [debug] [Thread-3 (]: On model.contact_center.dim_queue: Close
+[0m16:31:17.965983 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'e9f5fed4-d04d-4bf7-8f86-a02fae6f6849', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000248996BFEC0>]}
+[0m16:31:17.966553 [info ] [Thread-3 (]: 9 of 9 OK created sql table model public.dim_queue ............................. [[32mSELECT 6[0m in 0.10s]
+[0m16:31:17.968093 [debug] [Thread-3 (]: Finished running node model.contact_center.dim_queue
+[0m16:31:17.973182 [debug] [MainThread]: On master: COMMIT
+[0m16:31:17.973851 [debug] [MainThread]: Using postgres connection "master"
+[0m16:31:17.973851 [debug] [MainThread]: On master: COMMIT
+[0m16:31:17.973851 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m16:31:17.998044 [debug] [MainThread]: SQL status: COMMIT in 0.023 seconds
+[0m16:31:17.998637 [debug] [MainThread]: On master: Close
+[0m16:31:17.999318 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m16:31:17.999931 [debug] [MainThread]: Connection 'list_contact_center' was properly closed.
+[0m16:31:17.999931 [debug] [MainThread]: Connection 'list_contact_center_public' was properly closed.
+[0m16:31:18.000569 [debug] [MainThread]: Connection 'model.contact_center.dim_customer' was properly closed.
+[0m16:31:18.000569 [debug] [MainThread]: Connection 'model.contact_center.dim_agent' was properly closed.
+[0m16:31:18.000569 [debug] [MainThread]: Connection 'model.contact_center.dim_queue' was properly closed.
+[0m16:31:18.001169 [debug] [MainThread]: Connection 'model.contact_center.fact_interaction' was properly closed.
+[0m16:31:18.001169 [info ] [MainThread]: 
+[0m16:31:18.002389 [info ] [MainThread]: Finished running 5 table models, 4 view models in 0 hours 0 minutes and 0.80 seconds (0.80s).
+[0m16:31:18.005536 [debug] [MainThread]: Command end result
+[0m16:31:18.044831 [debug] [MainThread]: Wrote artifact WritableManifest to E:\enterprise-contact-center-platform\dbt\target\manifest.json
+[0m16:31:18.044831 [debug] [MainThread]: Wrote artifact SemanticManifest to E:\enterprise-contact-center-platform\dbt\target\semantic_manifest.json
+[0m16:31:18.044831 [debug] [MainThread]: Wrote artifact OsiDocument to E:\enterprise-contact-center-platform\dbt\target\osi_document.json
+[0m16:31:18.060275 [debug] [MainThread]: Wrote artifact RunExecutionResult to E:\enterprise-contact-center-platform\dbt\target\run_results.json
+[0m16:31:18.060275 [info ] [MainThread]: 
+[0m16:31:18.068465 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m16:31:18.068465 [info ] [MainThread]: 
+[0m16:31:18.068465 [info ] [MainThread]: Done. PASS=9 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=9
+[0m16:31:18.068465 [debug] [MainThread]: Command `dbt run` succeeded at 16:31:18.068465 after 2.07 seconds
+[0m16:31:18.068465 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002489693F140>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024899544740>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002489961B5C0>]}
+[0m16:31:18.074421 [debug] [MainThread]: Flushing usage events
+[0m16:31:19.815718 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:31:28.077728 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025E080C8200>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025E06518530>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025E06519370>]}
+
+
+============================== 16:31:28.092931 | 53423bed-fe5a-4b68-b420-bc640bed3e15 ==============================
+[0m16:31:28.092931 [info ] [MainThread]: Running with dbt=1.12.0
+[0m16:31:28.092931 [debug] [MainThread]: running dbt with arguments {'maximum_seed_size_mib': '1', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'version_check': 'True', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\madhu\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'invocation_command': 'dbt test', 'log_path': 'E:\\enterprise-contact-center-platform\\dbt\\logs'}
+[0m16:31:28.295689 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '53423bed-fe5a-4b68-b420-bc640bed3e15', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025E05EBE720>]}
+[0m16:31:28.346823 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '53423bed-fe5a-4b68-b420-bc640bed3e15', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025E06633050>]}
+[0m16:31:28.346823 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m16:31:28.540767 [debug] [MainThread]: checksum: 476545d40007f71f2db72b6e3563ab4f0324eec81363b6849789bb3914a1367d, vars: {}, profile: contact_center, target: dev, version: 1.12.0
+[0m16:31:28.658441 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m16:31:28.658441 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m16:31:28.658441 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m16:31:28.673167 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '53423bed-fe5a-4b68-b420-bc640bed3e15', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025E0811AA50>]}
+[0m16:31:28.855528 [debug] [MainThread]: Wrote artifact WritableManifest to E:\enterprise-contact-center-platform\dbt\target\manifest.json
+[0m16:31:28.861298 [debug] [MainThread]: Wrote artifact SemanticManifest to E:\enterprise-contact-center-platform\dbt\target\semantic_manifest.json
+[0m16:31:28.882148 [debug] [MainThread]: Wrote artifact OsiDocument to E:\enterprise-contact-center-platform\dbt\target\osi_document.json
+[0m16:31:28.940965 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '53423bed-fe5a-4b68-b420-bc640bed3e15', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025E08CE91C0>]}
+[0m16:31:28.940965 [info ] [MainThread]: Found 9 models, 18 data tests, 4 sources, 477 macros
+[0m16:31:28.942973 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '53423bed-fe5a-4b68-b420-bc640bed3e15', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025E087BD4C0>]}
+[0m16:31:28.945998 [info ] [MainThread]: 
+[0m16:31:28.946943 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m16:31:28.947940 [info ] [MainThread]: 
+[0m16:31:28.948945 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m16:31:28.954945 [debug] [ThreadPool]: Acquiring new postgres connection 'list_contact_center_public'
+[0m16:31:29.050290 [debug] [ThreadPool]: Using postgres connection "list_contact_center_public"
+[0m16:31:29.050290 [debug] [ThreadPool]: On list_contact_center_public: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "connection_name": "list_contact_center_public"} */
+select
+      'contact_center' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'public'
+    union all
+    select
+      'contact_center' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'public'
+    union all
+    select
+      'contact_center' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'public'
+    union all
+    select distinct
+     'contact_center' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'public'
+  
+[0m16:31:29.050290 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:31:29.109713 [debug] [ThreadPool]: SQL status: SELECT 9 in 0.048 seconds
+[0m16:31:29.112894 [debug] [ThreadPool]: On list_contact_center_public: ROLLBACK
+[0m16:31:29.117726 [debug] [ThreadPool]: On list_contact_center_public: Close
+[0m16:31:29.126880 [debug] [MainThread]: Using postgres connection "master"
+[0m16:31:29.127502 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m16:31:29.129454 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m16:31:29.175939 [debug] [MainThread]: SQL status: SELECT 4 in 0.046 seconds
+[0m16:31:29.179192 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '53423bed-fe5a-4b68-b420-bc640bed3e15', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025E08D10560>]}
+[0m16:31:29.180509 [debug] [MainThread]: On master: ROLLBACK
+[0m16:31:29.183712 [debug] [MainThread]: On master: COMMIT
+[0m16:31:29.184902 [debug] [MainThread]: Using postgres connection "master"
+[0m16:31:29.186173 [debug] [MainThread]: On master: COMMIT
+[0m16:31:29.191320 [debug] [MainThread]: SQL status: COMMIT in 0.005 seconds
+[0m16:31:29.191884 [debug] [MainThread]: On master: Close
+[0m16:31:29.199479 [debug] [Thread-1 (]: Began running node test.contact_center.not_null_dim_agent_agent_id.c8b4d30a2b
+[0m16:31:29.199479 [debug] [Thread-2 (]: Began running node test.contact_center.not_null_dim_customer_customer_id.9775012dfc
+[0m16:31:29.199479 [debug] [Thread-3 (]: Began running node test.contact_center.not_null_dim_date_date_key.881d0a31b6
+[0m16:31:29.206330 [debug] [Thread-4 (]: Began running node test.contact_center.not_null_dim_queue_queue_id.038c678791
+[0m16:31:29.199479 [info ] [Thread-1 (]: 1 of 18 START test not_null_dim_agent_agent_id ................................. [RUN]
+[0m16:31:29.206330 [info ] [Thread-2 (]: 2 of 18 START test not_null_dim_customer_customer_id ........................... [RUN]
+[0m16:31:29.209870 [debug] [Thread-1 (]: Acquiring new postgres connection 'test.contact_center.not_null_dim_agent_agent_id.c8b4d30a2b'
+[0m16:31:29.208351 [info ] [Thread-3 (]: 3 of 18 START test not_null_dim_date_date_key .................................. [RUN]
+[0m16:31:29.212328 [debug] [Thread-2 (]: Acquiring new postgres connection 'test.contact_center.not_null_dim_customer_customer_id.9775012dfc'
+[0m16:31:29.209870 [info ] [Thread-4 (]: 4 of 18 START test not_null_dim_queue_queue_id ................................. [RUN]
+[0m16:31:29.212328 [debug] [Thread-1 (]: Began compiling node test.contact_center.not_null_dim_agent_agent_id.c8b4d30a2b
+[0m16:31:29.212328 [debug] [Thread-3 (]: Acquiring new postgres connection 'test.contact_center.not_null_dim_date_date_key.881d0a31b6'
+[0m16:31:29.212328 [debug] [Thread-2 (]: Began compiling node test.contact_center.not_null_dim_customer_customer_id.9775012dfc
+[0m16:31:29.212328 [debug] [Thread-4 (]: Acquiring new postgres connection 'test.contact_center.not_null_dim_queue_queue_id.038c678791'
+[0m16:31:29.238355 [debug] [Thread-1 (]: Writing injected SQL for node "test.contact_center.not_null_dim_agent_agent_id.c8b4d30a2b"
+[0m16:31:29.238355 [debug] [Thread-3 (]: Began compiling node test.contact_center.not_null_dim_date_date_key.881d0a31b6
+[0m16:31:29.238355 [debug] [Thread-2 (]: Writing injected SQL for node "test.contact_center.not_null_dim_customer_customer_id.9775012dfc"
+[0m16:31:29.238355 [debug] [Thread-4 (]: Began compiling node test.contact_center.not_null_dim_queue_queue_id.038c678791
+[0m16:31:29.254223 [debug] [Thread-3 (]: Writing injected SQL for node "test.contact_center.not_null_dim_date_date_key.881d0a31b6"
+[0m16:31:29.259919 [debug] [Thread-4 (]: Writing injected SQL for node "test.contact_center.not_null_dim_queue_queue_id.038c678791"
+[0m16:31:29.259919 [debug] [Thread-1 (]: Began executing node test.contact_center.not_null_dim_agent_agent_id.c8b4d30a2b
+[0m16:31:29.259919 [debug] [Thread-2 (]: Began executing node test.contact_center.not_null_dim_customer_customer_id.9775012dfc
+[0m16:31:29.297788 [debug] [Thread-1 (]: Writing runtime sql for node "test.contact_center.not_null_dim_agent_agent_id.c8b4d30a2b"
+[0m16:31:29.297788 [debug] [Thread-2 (]: Writing runtime sql for node "test.contact_center.not_null_dim_customer_customer_id.9775012dfc"
+[0m16:31:29.297788 [debug] [Thread-3 (]: Began executing node test.contact_center.not_null_dim_date_date_key.881d0a31b6
+[0m16:31:29.302859 [debug] [Thread-3 (]: Writing runtime sql for node "test.contact_center.not_null_dim_date_date_key.881d0a31b6"
+[0m16:31:29.302859 [debug] [Thread-4 (]: Began executing node test.contact_center.not_null_dim_queue_queue_id.038c678791
+[0m16:31:29.304888 [debug] [Thread-4 (]: Writing runtime sql for node "test.contact_center.not_null_dim_queue_queue_id.038c678791"
+[0m16:31:29.304888 [debug] [Thread-1 (]: Using postgres connection "test.contact_center.not_null_dim_agent_agent_id.c8b4d30a2b"
+[0m16:31:29.304888 [debug] [Thread-3 (]: Using postgres connection "test.contact_center.not_null_dim_date_date_key.881d0a31b6"
+[0m16:31:29.304888 [debug] [Thread-2 (]: Using postgres connection "test.contact_center.not_null_dim_customer_customer_id.9775012dfc"
+[0m16:31:29.304888 [debug] [Thread-1 (]: On test.contact_center.not_null_dim_agent_agent_id.c8b4d30a2b: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "test.contact_center.not_null_dim_agent_agent_id.c8b4d30a2b"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select agent_id
+from "contact_center"."public"."dim_agent"
+where agent_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:31:29.304888 [debug] [Thread-3 (]: On test.contact_center.not_null_dim_date_date_key.881d0a31b6: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "test.contact_center.not_null_dim_date_date_key.881d0a31b6"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select date_key
+from "contact_center"."public"."dim_date"
+where date_key is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:31:29.304888 [debug] [Thread-4 (]: Using postgres connection "test.contact_center.not_null_dim_queue_queue_id.038c678791"
+[0m16:31:29.304888 [debug] [Thread-2 (]: On test.contact_center.not_null_dim_customer_customer_id.9775012dfc: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "test.contact_center.not_null_dim_customer_customer_id.9775012dfc"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select customer_id
+from "contact_center"."public"."dim_customer"
+where customer_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:31:29.304888 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m16:31:29.304888 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m16:31:29.304888 [debug] [Thread-4 (]: On test.contact_center.not_null_dim_queue_queue_id.038c678791: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "test.contact_center.not_null_dim_queue_queue_id.038c678791"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select queue_id
+from "contact_center"."public"."dim_queue"
+where queue_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:31:29.304888 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m16:31:29.304888 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m16:31:29.341844 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.029 seconds
+[0m16:31:29.345801 [debug] [Thread-1 (]: On test.contact_center.not_null_dim_agent_agent_id.c8b4d30a2b: ROLLBACK
+[0m16:31:29.346487 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.032 seconds
+[0m16:31:29.347188 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.032 seconds
+[0m16:31:29.347188 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.034 seconds
+[0m16:31:29.349351 [debug] [Thread-2 (]: On test.contact_center.not_null_dim_customer_customer_id.9775012dfc: ROLLBACK
+[0m16:31:29.349351 [debug] [Thread-1 (]: On test.contact_center.not_null_dim_agent_agent_id.c8b4d30a2b: Close
+[0m16:31:29.350620 [debug] [Thread-4 (]: On test.contact_center.not_null_dim_queue_queue_id.038c678791: ROLLBACK
+[0m16:31:29.351895 [debug] [Thread-3 (]: On test.contact_center.not_null_dim_date_date_key.881d0a31b6: ROLLBACK
+[0m16:31:29.352509 [info ] [Thread-1 (]: 1 of 18 PASS not_null_dim_agent_agent_id ....................................... [[32mPASS[0m in 0.14s]
+[0m16:31:29.353666 [debug] [Thread-1 (]: Finished running node test.contact_center.not_null_dim_agent_agent_id.c8b4d30a2b
+[0m16:31:29.354218 [debug] [Thread-2 (]: On test.contact_center.not_null_dim_customer_customer_id.9775012dfc: Close
+[0m16:31:29.354649 [debug] [Thread-1 (]: Began running node test.contact_center.not_null_fact_interaction_agent_id.d12f9dd4ed
+[0m16:31:29.354649 [debug] [Thread-4 (]: On test.contact_center.not_null_dim_queue_queue_id.038c678791: Close
+[0m16:31:29.355152 [debug] [Thread-3 (]: On test.contact_center.not_null_dim_date_date_key.881d0a31b6: Close
+[0m16:31:29.355716 [info ] [Thread-1 (]: 5 of 18 START test not_null_fact_interaction_agent_id .......................... [RUN]
+[0m16:31:29.356918 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.contact_center.not_null_dim_agent_agent_id.c8b4d30a2b, now test.contact_center.not_null_fact_interaction_agent_id.d12f9dd4ed)
+[0m16:31:29.356324 [info ] [Thread-2 (]: 2 of 18 PASS not_null_dim_customer_customer_id ................................. [[32mPASS[0m in 0.14s]
+[0m16:31:29.359231 [debug] [Thread-1 (]: Began compiling node test.contact_center.not_null_fact_interaction_agent_id.d12f9dd4ed
+[0m16:31:29.359826 [debug] [Thread-2 (]: Finished running node test.contact_center.not_null_dim_customer_customer_id.9775012dfc
+[0m16:31:29.357451 [info ] [Thread-3 (]: 3 of 18 PASS not_null_dim_date_date_key ........................................ [[32mPASS[0m in 0.15s]
+[0m16:31:29.367706 [debug] [Thread-1 (]: Writing injected SQL for node "test.contact_center.not_null_fact_interaction_agent_id.d12f9dd4ed"
+[0m16:31:29.358618 [info ] [Thread-4 (]: 4 of 18 PASS not_null_dim_queue_queue_id ....................................... [[32mPASS[0m in 0.15s]
+[0m16:31:29.368331 [debug] [Thread-2 (]: Began running node test.contact_center.not_null_fact_interaction_customer_id.b40f7b25d1
+[0m16:31:29.368940 [debug] [Thread-3 (]: Finished running node test.contact_center.not_null_dim_date_date_key.881d0a31b6
+[0m16:31:29.369573 [debug] [Thread-4 (]: Finished running node test.contact_center.not_null_dim_queue_queue_id.038c678791
+[0m16:31:29.370812 [debug] [Thread-3 (]: Began running node test.contact_center.not_null_fact_interaction_date_key.796bfd3687
+[0m16:31:29.370812 [debug] [Thread-4 (]: Began running node test.contact_center.not_null_fact_interaction_interaction_id.7413b3c681
+[0m16:31:29.370192 [info ] [Thread-2 (]: 6 of 18 START test not_null_fact_interaction_customer_id ....................... [RUN]
+[0m16:31:29.371355 [debug] [Thread-1 (]: Began executing node test.contact_center.not_null_fact_interaction_agent_id.d12f9dd4ed
+[0m16:31:29.371355 [info ] [Thread-3 (]: 7 of 18 START test not_null_fact_interaction_date_key .......................... [RUN]
+[0m16:31:29.371355 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.contact_center.not_null_dim_customer_customer_id.9775012dfc, now test.contact_center.not_null_fact_interaction_customer_id.b40f7b25d1)
+[0m16:31:29.371355 [info ] [Thread-4 (]: 8 of 18 START test not_null_fact_interaction_interaction_id .................... [RUN]
+[0m16:31:29.373864 [debug] [Thread-1 (]: Writing runtime sql for node "test.contact_center.not_null_fact_interaction_agent_id.d12f9dd4ed"
+[0m16:31:29.373864 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.contact_center.not_null_dim_date_date_key.881d0a31b6, now test.contact_center.not_null_fact_interaction_date_key.796bfd3687)
+[0m16:31:29.373864 [debug] [Thread-2 (]: Began compiling node test.contact_center.not_null_fact_interaction_customer_id.b40f7b25d1
+[0m16:31:29.375870 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.contact_center.not_null_dim_queue_queue_id.038c678791, now test.contact_center.not_null_fact_interaction_interaction_id.7413b3c681)
+[0m16:31:29.375870 [debug] [Thread-3 (]: Began compiling node test.contact_center.not_null_fact_interaction_date_key.796bfd3687
+[0m16:31:29.380857 [debug] [Thread-2 (]: Writing injected SQL for node "test.contact_center.not_null_fact_interaction_customer_id.b40f7b25d1"
+[0m16:31:29.380857 [debug] [Thread-4 (]: Began compiling node test.contact_center.not_null_fact_interaction_interaction_id.7413b3c681
+[0m16:31:29.380857 [debug] [Thread-3 (]: Writing injected SQL for node "test.contact_center.not_null_fact_interaction_date_key.796bfd3687"
+[0m16:31:29.380857 [debug] [Thread-1 (]: Using postgres connection "test.contact_center.not_null_fact_interaction_agent_id.d12f9dd4ed"
+[0m16:31:29.396148 [debug] [Thread-4 (]: Writing injected SQL for node "test.contact_center.not_null_fact_interaction_interaction_id.7413b3c681"
+[0m16:31:29.396148 [debug] [Thread-1 (]: On test.contact_center.not_null_fact_interaction_agent_id.d12f9dd4ed: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "test.contact_center.not_null_fact_interaction_agent_id.d12f9dd4ed"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select agent_id
+from "contact_center"."public"."fact_interaction"
+where agent_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:31:29.396148 [debug] [Thread-2 (]: Began executing node test.contact_center.not_null_fact_interaction_customer_id.b40f7b25d1
+[0m16:31:29.396148 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:31:29.396148 [debug] [Thread-3 (]: Began executing node test.contact_center.not_null_fact_interaction_date_key.796bfd3687
+[0m16:31:29.406760 [debug] [Thread-2 (]: Writing runtime sql for node "test.contact_center.not_null_fact_interaction_customer_id.b40f7b25d1"
+[0m16:31:29.406760 [debug] [Thread-4 (]: Began executing node test.contact_center.not_null_fact_interaction_interaction_id.7413b3c681
+[0m16:31:29.409510 [debug] [Thread-3 (]: Writing runtime sql for node "test.contact_center.not_null_fact_interaction_date_key.796bfd3687"
+[0m16:31:29.412334 [debug] [Thread-4 (]: Writing runtime sql for node "test.contact_center.not_null_fact_interaction_interaction_id.7413b3c681"
+[0m16:31:29.414228 [debug] [Thread-2 (]: Using postgres connection "test.contact_center.not_null_fact_interaction_customer_id.b40f7b25d1"
+[0m16:31:29.414228 [debug] [Thread-2 (]: On test.contact_center.not_null_fact_interaction_customer_id.b40f7b25d1: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "test.contact_center.not_null_fact_interaction_customer_id.b40f7b25d1"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select customer_id
+from "contact_center"."public"."fact_interaction"
+where customer_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:31:29.414765 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:31:29.415376 [debug] [Thread-4 (]: Using postgres connection "test.contact_center.not_null_fact_interaction_interaction_id.7413b3c681"
+[0m16:31:29.415973 [debug] [Thread-3 (]: Using postgres connection "test.contact_center.not_null_fact_interaction_date_key.796bfd3687"
+[0m16:31:29.416584 [debug] [Thread-4 (]: On test.contact_center.not_null_fact_interaction_interaction_id.7413b3c681: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "test.contact_center.not_null_fact_interaction_interaction_id.7413b3c681"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select interaction_id
+from "contact_center"."public"."fact_interaction"
+where interaction_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:31:29.416584 [debug] [Thread-3 (]: On test.contact_center.not_null_fact_interaction_date_key.796bfd3687: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "test.contact_center.not_null_fact_interaction_date_key.796bfd3687"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select date_key
+from "contact_center"."public"."fact_interaction"
+where date_key is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:31:29.417189 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m16:31:29.417796 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m16:31:29.433937 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.019 seconds
+[0m16:31:29.435880 [debug] [Thread-2 (]: On test.contact_center.not_null_fact_interaction_customer_id.b40f7b25d1: ROLLBACK
+[0m16:31:29.437088 [debug] [Thread-2 (]: On test.contact_center.not_null_fact_interaction_customer_id.b40f7b25d1: Close
+[0m16:31:29.437606 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.020 seconds
+[0m16:31:29.438758 [debug] [Thread-4 (]: On test.contact_center.not_null_fact_interaction_interaction_id.7413b3c681: ROLLBACK
+[0m16:31:29.440056 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.022 seconds
+[0m16:31:29.439365 [info ] [Thread-2 (]: 6 of 18 PASS not_null_fact_interaction_customer_id ............................. [[32mPASS[0m in 0.07s]
+[0m16:31:29.443033 [debug] [Thread-3 (]: On test.contact_center.not_null_fact_interaction_date_key.796bfd3687: ROLLBACK
+[0m16:31:29.443648 [debug] [Thread-4 (]: On test.contact_center.not_null_fact_interaction_interaction_id.7413b3c681: Close
+[0m16:31:29.444735 [debug] [Thread-2 (]: Finished running node test.contact_center.not_null_fact_interaction_customer_id.b40f7b25d1
+[0m16:31:29.446758 [debug] [Thread-2 (]: Began running node test.contact_center.not_null_fact_interaction_queue_id.e7544fd687
+[0m16:31:29.448773 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.044 seconds
+[0m16:31:29.446347 [info ] [Thread-4 (]: 8 of 18 PASS not_null_fact_interaction_interaction_id .......................... [[32mPASS[0m in 0.07s]
+[0m16:31:29.449291 [debug] [Thread-3 (]: On test.contact_center.not_null_fact_interaction_date_key.796bfd3687: Close
+[0m16:31:29.449291 [debug] [Thread-1 (]: On test.contact_center.not_null_fact_interaction_agent_id.d12f9dd4ed: ROLLBACK
+[0m16:31:29.449291 [info ] [Thread-2 (]: 9 of 18 START test not_null_fact_interaction_queue_id .......................... [RUN]
+[0m16:31:29.449291 [debug] [Thread-4 (]: Finished running node test.contact_center.not_null_fact_interaction_interaction_id.7413b3c681
+[0m16:31:29.454714 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.contact_center.not_null_fact_interaction_customer_id.b40f7b25d1, now test.contact_center.not_null_fact_interaction_queue_id.e7544fd687)
+[0m16:31:29.455974 [debug] [Thread-1 (]: On test.contact_center.not_null_fact_interaction_agent_id.d12f9dd4ed: Close
+[0m16:31:29.456483 [debug] [Thread-4 (]: Began running node test.contact_center.relationships_fact_interaction_agent_id__agent_id__ref_dim_agent_.b74eeef567
+[0m16:31:29.455974 [info ] [Thread-3 (]: 7 of 18 PASS not_null_fact_interaction_date_key ................................ [[32mPASS[0m in 0.08s]
+[0m16:31:29.457096 [debug] [Thread-2 (]: Began compiling node test.contact_center.not_null_fact_interaction_queue_id.e7544fd687
+[0m16:31:29.458647 [debug] [Thread-3 (]: Finished running node test.contact_center.not_null_fact_interaction_date_key.796bfd3687
+[0m16:31:29.458096 [info ] [Thread-4 (]: 10 of 18 START test relationships_fact_interaction_agent_id__agent_id__ref_dim_agent_  [RUN]
+[0m16:31:29.465415 [debug] [Thread-2 (]: Writing injected SQL for node "test.contact_center.not_null_fact_interaction_queue_id.e7544fd687"
+[0m16:31:29.459252 [info ] [Thread-1 (]: 5 of 18 PASS not_null_fact_interaction_agent_id ................................ [[32mPASS[0m in 0.10s]
+[0m16:31:29.466114 [debug] [Thread-3 (]: Began running node test.contact_center.relationships_fact_interaction_customer_id__customer_id__ref_dim_customer_.bb70baba6e
+[0m16:31:29.466777 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.contact_center.not_null_fact_interaction_interaction_id.7413b3c681, now test.contact_center.relationships_fact_interaction_agent_id__agent_id__ref_dim_agent_.b74eeef567)
+[0m16:31:29.467476 [debug] [Thread-1 (]: Finished running node test.contact_center.not_null_fact_interaction_agent_id.d12f9dd4ed
+[0m16:31:29.468126 [debug] [Thread-4 (]: Began compiling node test.contact_center.relationships_fact_interaction_agent_id__agent_id__ref_dim_agent_.b74eeef567
+[0m16:31:29.468126 [info ] [Thread-3 (]: 11 of 18 START test relationships_fact_interaction_customer_id__customer_id__ref_dim_customer_  [RUN]
+[0m16:31:29.468752 [debug] [Thread-1 (]: Began running node test.contact_center.relationships_fact_interaction_date_key__date_key__ref_dim_date_.4ff7b96da2
+[0m16:31:29.469363 [debug] [Thread-2 (]: Began executing node test.contact_center.not_null_fact_interaction_queue_id.e7544fd687
+[0m16:31:29.483527 [debug] [Thread-4 (]: Writing injected SQL for node "test.contact_center.relationships_fact_interaction_agent_id__agent_id__ref_dim_agent_.b74eeef567"
+[0m16:31:29.483527 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.contact_center.not_null_fact_interaction_date_key.796bfd3687, now test.contact_center.relationships_fact_interaction_customer_id__customer_id__ref_dim_customer_.bb70baba6e)
+[0m16:31:29.483527 [debug] [Thread-2 (]: Writing runtime sql for node "test.contact_center.not_null_fact_interaction_queue_id.e7544fd687"
+[0m16:31:29.483527 [info ] [Thread-1 (]: 12 of 18 START test relationships_fact_interaction_date_key__date_key__ref_dim_date_  [RUN]
+[0m16:31:29.483527 [debug] [Thread-3 (]: Began compiling node test.contact_center.relationships_fact_interaction_customer_id__customer_id__ref_dim_customer_.bb70baba6e
+[0m16:31:29.483527 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.contact_center.not_null_fact_interaction_agent_id.d12f9dd4ed, now test.contact_center.relationships_fact_interaction_date_key__date_key__ref_dim_date_.4ff7b96da2)
+[0m16:31:29.488776 [debug] [Thread-4 (]: Began executing node test.contact_center.relationships_fact_interaction_agent_id__agent_id__ref_dim_agent_.b74eeef567
+[0m16:31:29.500184 [debug] [Thread-3 (]: Writing injected SQL for node "test.contact_center.relationships_fact_interaction_customer_id__customer_id__ref_dim_customer_.bb70baba6e"
+[0m16:31:29.500184 [debug] [Thread-1 (]: Began compiling node test.contact_center.relationships_fact_interaction_date_key__date_key__ref_dim_date_.4ff7b96da2
+[0m16:31:29.500184 [debug] [Thread-2 (]: Using postgres connection "test.contact_center.not_null_fact_interaction_queue_id.e7544fd687"
+[0m16:31:29.500184 [debug] [Thread-4 (]: Writing runtime sql for node "test.contact_center.relationships_fact_interaction_agent_id__agent_id__ref_dim_agent_.b74eeef567"
+[0m16:31:29.511787 [debug] [Thread-1 (]: Writing injected SQL for node "test.contact_center.relationships_fact_interaction_date_key__date_key__ref_dim_date_.4ff7b96da2"
+[0m16:31:29.511787 [debug] [Thread-2 (]: On test.contact_center.not_null_fact_interaction_queue_id.e7544fd687: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "test.contact_center.not_null_fact_interaction_queue_id.e7544fd687"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select queue_id
+from "contact_center"."public"."fact_interaction"
+where queue_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:31:29.513793 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:31:29.513793 [debug] [Thread-3 (]: Began executing node test.contact_center.relationships_fact_interaction_customer_id__customer_id__ref_dim_customer_.bb70baba6e
+[0m16:31:29.513793 [debug] [Thread-4 (]: Using postgres connection "test.contact_center.relationships_fact_interaction_agent_id__agent_id__ref_dim_agent_.b74eeef567"
+[0m16:31:29.517143 [debug] [Thread-3 (]: Writing runtime sql for node "test.contact_center.relationships_fact_interaction_customer_id__customer_id__ref_dim_customer_.bb70baba6e"
+[0m16:31:29.517648 [debug] [Thread-4 (]: On test.contact_center.relationships_fact_interaction_agent_id__agent_id__ref_dim_agent_.b74eeef567: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "test.contact_center.relationships_fact_interaction_agent_id__agent_id__ref_dim_agent_.b74eeef567"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with child as (
+    select agent_id as from_field
+    from "contact_center"."public"."fact_interaction"
+    where agent_id is not null
+),
+
+parent as (
+    select agent_id as to_field
+    from "contact_center"."public"."dim_agent"
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:31:29.518313 [debug] [Thread-1 (]: Began executing node test.contact_center.relationships_fact_interaction_date_key__date_key__ref_dim_date_.4ff7b96da2
+[0m16:31:29.519112 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m16:31:29.521464 [debug] [Thread-1 (]: Writing runtime sql for node "test.contact_center.relationships_fact_interaction_date_key__date_key__ref_dim_date_.4ff7b96da2"
+[0m16:31:29.523216 [debug] [Thread-3 (]: Using postgres connection "test.contact_center.relationships_fact_interaction_customer_id__customer_id__ref_dim_customer_.bb70baba6e"
+[0m16:31:29.523787 [debug] [Thread-3 (]: On test.contact_center.relationships_fact_interaction_customer_id__customer_id__ref_dim_customer_.bb70baba6e: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "test.contact_center.relationships_fact_interaction_customer_id__customer_id__ref_dim_customer_.bb70baba6e"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with child as (
+    select customer_id as from_field
+    from "contact_center"."public"."fact_interaction"
+    where customer_id is not null
+),
+
+parent as (
+    select customer_id as to_field
+    from "contact_center"."public"."dim_customer"
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:31:29.524364 [debug] [Thread-1 (]: Using postgres connection "test.contact_center.relationships_fact_interaction_date_key__date_key__ref_dim_date_.4ff7b96da2"
+[0m16:31:29.525039 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m16:31:29.525616 [debug] [Thread-1 (]: On test.contact_center.relationships_fact_interaction_date_key__date_key__ref_dim_date_.4ff7b96da2: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "test.contact_center.relationships_fact_interaction_date_key__date_key__ref_dim_date_.4ff7b96da2"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with child as (
+    select date_key as from_field
+    from "contact_center"."public"."fact_interaction"
+    where date_key is not null
+),
+
+parent as (
+    select date_key as to_field
+    from "contact_center"."public"."dim_date"
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:31:29.526227 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:31:29.542355 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.028 seconds
+[0m16:31:29.544189 [debug] [Thread-2 (]: On test.contact_center.not_null_fact_interaction_queue_id.e7544fd687: ROLLBACK
+[0m16:31:29.545954 [debug] [Thread-2 (]: On test.contact_center.not_null_fact_interaction_queue_id.e7544fd687: Close
+[0m16:31:29.547199 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.028 seconds
+[0m16:31:29.546522 [info ] [Thread-2 (]: 9 of 18 PASS not_null_fact_interaction_queue_id ................................ [[32mPASS[0m in 0.09s]
+[0m16:31:29.548950 [debug] [Thread-4 (]: On test.contact_center.relationships_fact_interaction_agent_id__agent_id__ref_dim_agent_.b74eeef567: ROLLBACK
+[0m16:31:29.549540 [debug] [Thread-2 (]: Finished running node test.contact_center.not_null_fact_interaction_queue_id.e7544fd687
+[0m16:31:29.550522 [debug] [Thread-2 (]: Began running node test.contact_center.relationships_fact_interaction_queue_id__queue_id__ref_dim_queue_.d348c14c87
+[0m16:31:29.550522 [info ] [Thread-2 (]: 13 of 18 START test relationships_fact_interaction_queue_id__queue_id__ref_dim_queue_  [RUN]
+[0m16:31:29.551027 [debug] [Thread-4 (]: On test.contact_center.relationships_fact_interaction_agent_id__agent_id__ref_dim_agent_.b74eeef567: Close
+[0m16:31:29.551744 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.contact_center.not_null_fact_interaction_queue_id.e7544fd687, now test.contact_center.relationships_fact_interaction_queue_id__queue_id__ref_dim_queue_.d348c14c87)
+[0m16:31:29.552372 [debug] [Thread-2 (]: Began compiling node test.contact_center.relationships_fact_interaction_queue_id__queue_id__ref_dim_queue_.d348c14c87
+[0m16:31:29.564950 [debug] [Thread-2 (]: Writing injected SQL for node "test.contact_center.relationships_fact_interaction_queue_id__queue_id__ref_dim_queue_.d348c14c87"
+[0m16:31:29.552879 [info ] [Thread-4 (]: 10 of 18 PASS relationships_fact_interaction_agent_id__agent_id__ref_dim_agent_  [[32mPASS[0m in 0.09s]
+[0m16:31:29.566367 [debug] [Thread-4 (]: Finished running node test.contact_center.relationships_fact_interaction_agent_id__agent_id__ref_dim_agent_.b74eeef567
+[0m16:31:29.566928 [debug] [Thread-4 (]: Began running node test.contact_center.unique_dim_agent_agent_id.9088d72655
+[0m16:31:29.566928 [info ] [Thread-4 (]: 14 of 18 START test unique_dim_agent_agent_id .................................. [RUN]
+[0m16:31:29.568111 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.contact_center.relationships_fact_interaction_agent_id__agent_id__ref_dim_agent_.b74eeef567, now test.contact_center.unique_dim_agent_agent_id.9088d72655)
+[0m16:31:29.568111 [debug] [Thread-4 (]: Began compiling node test.contact_center.unique_dim_agent_agent_id.9088d72655
+[0m16:31:29.568111 [debug] [Thread-2 (]: Began executing node test.contact_center.relationships_fact_interaction_queue_id__queue_id__ref_dim_queue_.d348c14c87
+[0m16:31:29.575522 [debug] [Thread-4 (]: Writing injected SQL for node "test.contact_center.unique_dim_agent_agent_id.9088d72655"
+[0m16:31:29.576212 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.051 seconds
+[0m16:31:29.577418 [debug] [Thread-2 (]: Writing runtime sql for node "test.contact_center.relationships_fact_interaction_queue_id__queue_id__ref_dim_queue_.d348c14c87"
+[0m16:31:29.578064 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.052 seconds
+[0m16:31:29.579748 [debug] [Thread-3 (]: On test.contact_center.relationships_fact_interaction_customer_id__customer_id__ref_dim_customer_.bb70baba6e: ROLLBACK
+[0m16:31:29.581611 [debug] [Thread-1 (]: On test.contact_center.relationships_fact_interaction_date_key__date_key__ref_dim_date_.4ff7b96da2: ROLLBACK
+[0m16:31:29.581611 [debug] [Thread-4 (]: Began executing node test.contact_center.unique_dim_agent_agent_id.9088d72655
+[0m16:31:29.582745 [debug] [Thread-2 (]: Using postgres connection "test.contact_center.relationships_fact_interaction_queue_id__queue_id__ref_dim_queue_.d348c14c87"
+[0m16:31:29.585014 [debug] [Thread-4 (]: Writing runtime sql for node "test.contact_center.unique_dim_agent_agent_id.9088d72655"
+[0m16:31:29.585627 [debug] [Thread-1 (]: On test.contact_center.relationships_fact_interaction_date_key__date_key__ref_dim_date_.4ff7b96da2: Close
+[0m16:31:29.586323 [debug] [Thread-3 (]: On test.contact_center.relationships_fact_interaction_customer_id__customer_id__ref_dim_customer_.bb70baba6e: Close
+[0m16:31:29.586323 [debug] [Thread-2 (]: On test.contact_center.relationships_fact_interaction_queue_id__queue_id__ref_dim_queue_.d348c14c87: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "test.contact_center.relationships_fact_interaction_queue_id__queue_id__ref_dim_queue_.d348c14c87"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with child as (
+    select queue_id as from_field
+    from "contact_center"."public"."fact_interaction"
+    where queue_id is not null
+),
+
+parent as (
+    select queue_id as to_field
+    from "contact_center"."public"."dim_queue"
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:31:29.587975 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:31:29.587467 [info ] [Thread-1 (]: 12 of 18 PASS relationships_fact_interaction_date_key__date_key__ref_dim_date_ . [[32mPASS[0m in 0.10s]
+[0m16:31:29.587975 [info ] [Thread-3 (]: 11 of 18 PASS relationships_fact_interaction_customer_id__customer_id__ref_dim_customer_  [[32mPASS[0m in 0.10s]
+[0m16:31:29.587975 [debug] [Thread-1 (]: Finished running node test.contact_center.relationships_fact_interaction_date_key__date_key__ref_dim_date_.4ff7b96da2
+[0m16:31:29.590348 [debug] [Thread-3 (]: Finished running node test.contact_center.relationships_fact_interaction_customer_id__customer_id__ref_dim_customer_.bb70baba6e
+[0m16:31:29.590858 [debug] [Thread-4 (]: Using postgres connection "test.contact_center.unique_dim_agent_agent_id.9088d72655"
+[0m16:31:29.591478 [debug] [Thread-1 (]: Began running node test.contact_center.unique_dim_customer_customer_id.b42affccd1
+[0m16:31:29.592044 [debug] [Thread-3 (]: Began running node test.contact_center.unique_dim_date_date_key.0869fd48f9
+[0m16:31:29.592044 [debug] [Thread-4 (]: On test.contact_center.unique_dim_agent_agent_id.9088d72655: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "test.contact_center.unique_dim_agent_agent_id.9088d72655"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    agent_id as unique_field,
+    count(*) as n_records
+
+from "contact_center"."public"."dim_agent"
+where agent_id is not null
+group by agent_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:31:29.592714 [info ] [Thread-1 (]: 15 of 18 START test unique_dim_customer_customer_id ............................ [RUN]
+[0m16:31:29.593342 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m16:31:29.592714 [info ] [Thread-3 (]: 16 of 18 START test unique_dim_date_date_key ................................... [RUN]
+[0m16:31:29.593911 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.contact_center.relationships_fact_interaction_date_key__date_key__ref_dim_date_.4ff7b96da2, now test.contact_center.unique_dim_customer_customer_id.b42affccd1)
+[0m16:31:29.595024 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.contact_center.relationships_fact_interaction_customer_id__customer_id__ref_dim_customer_.bb70baba6e, now test.contact_center.unique_dim_date_date_key.0869fd48f9)
+[0m16:31:29.596196 [debug] [Thread-1 (]: Began compiling node test.contact_center.unique_dim_customer_customer_id.b42affccd1
+[0m16:31:29.596757 [debug] [Thread-3 (]: Began compiling node test.contact_center.unique_dim_date_date_key.0869fd48f9
+[0m16:31:29.602561 [debug] [Thread-1 (]: Writing injected SQL for node "test.contact_center.unique_dim_customer_customer_id.b42affccd1"
+[0m16:31:29.608165 [debug] [Thread-3 (]: Writing injected SQL for node "test.contact_center.unique_dim_date_date_key.0869fd48f9"
+[0m16:31:29.608772 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.021 seconds
+[0m16:31:29.610528 [debug] [Thread-2 (]: On test.contact_center.relationships_fact_interaction_queue_id__queue_id__ref_dim_queue_.d348c14c87: ROLLBACK
+[0m16:31:29.612282 [debug] [Thread-3 (]: Began executing node test.contact_center.unique_dim_date_date_key.0869fd48f9
+[0m16:31:29.612899 [debug] [Thread-1 (]: Began executing node test.contact_center.unique_dim_customer_customer_id.b42affccd1
+[0m16:31:29.614113 [debug] [Thread-2 (]: On test.contact_center.relationships_fact_interaction_queue_id__queue_id__ref_dim_queue_.d348c14c87: Close
+[0m16:31:29.614113 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.021 seconds
+[0m16:31:29.615775 [debug] [Thread-3 (]: Writing runtime sql for node "test.contact_center.unique_dim_date_date_key.0869fd48f9"
+[0m16:31:29.617581 [debug] [Thread-1 (]: Writing runtime sql for node "test.contact_center.unique_dim_customer_customer_id.b42affccd1"
+[0m16:31:29.618723 [debug] [Thread-4 (]: On test.contact_center.unique_dim_agent_agent_id.9088d72655: ROLLBACK
+[0m16:31:29.619268 [info ] [Thread-2 (]: 13 of 18 PASS relationships_fact_interaction_queue_id__queue_id__ref_dim_queue_  [[32mPASS[0m in 0.07s]
+[0m16:31:29.621039 [debug] [Thread-2 (]: Finished running node test.contact_center.relationships_fact_interaction_queue_id__queue_id__ref_dim_queue_.d348c14c87
+[0m16:31:29.621627 [debug] [Thread-2 (]: Began running node test.contact_center.unique_dim_queue_queue_id.957eaa802a
+[0m16:31:29.622771 [debug] [Thread-4 (]: On test.contact_center.unique_dim_agent_agent_id.9088d72655: Close
+[0m16:31:29.623366 [debug] [Thread-1 (]: Using postgres connection "test.contact_center.unique_dim_customer_customer_id.b42affccd1"
+[0m16:31:29.622194 [info ] [Thread-2 (]: 17 of 18 START test unique_dim_queue_queue_id .................................. [RUN]
+[0m16:31:29.623913 [debug] [Thread-1 (]: On test.contact_center.unique_dim_customer_customer_id.b42affccd1: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "test.contact_center.unique_dim_customer_customer_id.b42affccd1"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    customer_id as unique_field,
+    count(*) as n_records
+
+from "contact_center"."public"."dim_customer"
+where customer_id is not null
+group by customer_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:31:29.623913 [debug] [Thread-3 (]: Using postgres connection "test.contact_center.unique_dim_date_date_key.0869fd48f9"
+[0m16:31:29.623913 [info ] [Thread-4 (]: 14 of 18 PASS unique_dim_agent_agent_id ........................................ [[32mPASS[0m in 0.06s]
+[0m16:31:29.623913 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.contact_center.relationships_fact_interaction_queue_id__queue_id__ref_dim_queue_.d348c14c87, now test.contact_center.unique_dim_queue_queue_id.957eaa802a)
+[0m16:31:29.623913 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:31:29.626153 [debug] [Thread-3 (]: On test.contact_center.unique_dim_date_date_key.0869fd48f9: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "test.contact_center.unique_dim_date_date_key.0869fd48f9"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    date_key as unique_field,
+    count(*) as n_records
+
+from "contact_center"."public"."dim_date"
+where date_key is not null
+group by date_key
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:31:29.626659 [debug] [Thread-4 (]: Finished running node test.contact_center.unique_dim_agent_agent_id.9088d72655
+[0m16:31:29.626659 [debug] [Thread-2 (]: Began compiling node test.contact_center.unique_dim_queue_queue_id.957eaa802a
+[0m16:31:29.626659 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m16:31:29.626659 [debug] [Thread-4 (]: Began running node test.contact_center.unique_fact_interaction_interaction_id.43ee51aed6
+[0m16:31:29.634934 [debug] [Thread-2 (]: Writing injected SQL for node "test.contact_center.unique_dim_queue_queue_id.957eaa802a"
+[0m16:31:29.635635 [info ] [Thread-4 (]: 18 of 18 START test unique_fact_interaction_interaction_id ..................... [RUN]
+[0m16:31:29.636339 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.contact_center.unique_dim_agent_agent_id.9088d72655, now test.contact_center.unique_fact_interaction_interaction_id.43ee51aed6)
+[0m16:31:29.636339 [debug] [Thread-4 (]: Began compiling node test.contact_center.unique_fact_interaction_interaction_id.43ee51aed6
+[0m16:31:29.641736 [debug] [Thread-4 (]: Writing injected SQL for node "test.contact_center.unique_fact_interaction_interaction_id.43ee51aed6"
+[0m16:31:29.642382 [debug] [Thread-2 (]: Began executing node test.contact_center.unique_dim_queue_queue_id.957eaa802a
+[0m16:31:29.643682 [debug] [Thread-2 (]: Writing runtime sql for node "test.contact_center.unique_dim_queue_queue_id.957eaa802a"
+[0m16:31:29.644322 [debug] [Thread-4 (]: Began executing node test.contact_center.unique_fact_interaction_interaction_id.43ee51aed6
+[0m16:31:29.648117 [debug] [Thread-4 (]: Writing runtime sql for node "test.contact_center.unique_fact_interaction_interaction_id.43ee51aed6"
+[0m16:31:29.649730 [debug] [Thread-2 (]: Using postgres connection "test.contact_center.unique_dim_queue_queue_id.957eaa802a"
+[0m16:31:29.650241 [debug] [Thread-2 (]: On test.contact_center.unique_dim_queue_queue_id.957eaa802a: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "test.contact_center.unique_dim_queue_queue_id.957eaa802a"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    queue_id as unique_field,
+    count(*) as n_records
+
+from "contact_center"."public"."dim_queue"
+where queue_id is not null
+group by queue_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:31:29.650845 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:31:29.652068 [debug] [Thread-4 (]: Using postgres connection "test.contact_center.unique_fact_interaction_interaction_id.43ee51aed6"
+[0m16:31:29.652641 [debug] [Thread-4 (]: On test.contact_center.unique_fact_interaction_interaction_id.43ee51aed6: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "contact_center", "target_name": "dev", "node_id": "test.contact_center.unique_fact_interaction_interaction_id.43ee51aed6"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    interaction_id as unique_field,
+    count(*) as n_records
+
+from "contact_center"."public"."fact_interaction"
+where interaction_id is not null
+group by interaction_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:31:29.653256 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m16:31:29.669000 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.043 seconds
+[0m16:31:29.670758 [debug] [Thread-1 (]: On test.contact_center.unique_dim_customer_customer_id.b42affccd1: ROLLBACK
+[0m16:31:29.671864 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.021 seconds
+[0m16:31:29.672960 [debug] [Thread-2 (]: On test.contact_center.unique_dim_queue_queue_id.957eaa802a: ROLLBACK
+[0m16:31:29.673501 [debug] [Thread-1 (]: On test.contact_center.unique_dim_customer_customer_id.b42affccd1: Close
+[0m16:31:29.674663 [debug] [Thread-2 (]: On test.contact_center.unique_dim_queue_queue_id.957eaa802a: Close
+[0m16:31:29.674067 [info ] [Thread-1 (]: 15 of 18 PASS unique_dim_customer_customer_id .................................. [[32mPASS[0m in 0.08s]
+[0m16:31:29.675773 [debug] [Thread-1 (]: Finished running node test.contact_center.unique_dim_customer_customer_id.b42affccd1
+[0m16:31:29.676833 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.050 seconds
+[0m16:31:29.675773 [info ] [Thread-2 (]: 17 of 18 PASS unique_dim_queue_queue_id ........................................ [[32mPASS[0m in 0.05s]
+[0m16:31:29.679546 [debug] [Thread-3 (]: On test.contact_center.unique_dim_date_date_key.0869fd48f9: ROLLBACK
+[0m16:31:29.680108 [debug] [Thread-2 (]: Finished running node test.contact_center.unique_dim_queue_queue_id.957eaa802a
+[0m16:31:29.680666 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.027 seconds
+[0m16:31:29.682318 [debug] [Thread-4 (]: On test.contact_center.unique_fact_interaction_interaction_id.43ee51aed6: ROLLBACK
+[0m16:31:29.682896 [debug] [Thread-3 (]: On test.contact_center.unique_dim_date_date_key.0869fd48f9: Close
+[0m16:31:29.684008 [debug] [Thread-4 (]: On test.contact_center.unique_fact_interaction_interaction_id.43ee51aed6: Close
+[0m16:31:29.683464 [info ] [Thread-3 (]: 16 of 18 PASS unique_dim_date_date_key ......................................... [[32mPASS[0m in 0.09s]
+[0m16:31:29.684570 [debug] [Thread-3 (]: Finished running node test.contact_center.unique_dim_date_date_key.0869fd48f9
+[0m16:31:29.685784 [info ] [Thread-4 (]: 18 of 18 PASS unique_fact_interaction_interaction_id ........................... [[32mPASS[0m in 0.05s]
+[0m16:31:29.686367 [debug] [Thread-4 (]: Finished running node test.contact_center.unique_fact_interaction_interaction_id.43ee51aed6
+[0m16:31:29.687606 [debug] [MainThread]: On master: COMMIT
+[0m16:31:29.688178 [debug] [MainThread]: Using postgres connection "master"
+[0m16:31:29.688178 [debug] [MainThread]: On master: COMMIT
+[0m16:31:29.688792 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m16:31:29.724558 [debug] [MainThread]: SQL status: COMMIT in 0.036 seconds
+[0m16:31:29.725255 [debug] [MainThread]: On master: Close
+[0m16:31:29.725943 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m16:31:29.725943 [debug] [MainThread]: Connection 'list_contact_center_public' was properly closed.
+[0m16:31:29.726624 [debug] [MainThread]: Connection 'test.contact_center.unique_dim_customer_customer_id.b42affccd1' was properly closed.
+[0m16:31:29.726624 [debug] [MainThread]: Connection 'test.contact_center.unique_dim_queue_queue_id.957eaa802a' was properly closed.
+[0m16:31:29.726624 [debug] [MainThread]: Connection 'test.contact_center.unique_dim_date_date_key.0869fd48f9' was properly closed.
+[0m16:31:29.727266 [debug] [MainThread]: Connection 'test.contact_center.unique_fact_interaction_interaction_id.43ee51aed6' was properly closed.
+[0m16:31:29.727266 [info ] [MainThread]: 
+[0m16:31:29.727958 [info ] [MainThread]: Finished running 18 data tests in 0 hours 0 minutes and 0.78 seconds (0.78s).
+[0m16:31:29.731929 [debug] [MainThread]: Command end result
+[0m16:31:29.760003 [debug] [MainThread]: Wrote artifact WritableManifest to E:\enterprise-contact-center-platform\dbt\target\manifest.json
+[0m16:31:29.765335 [debug] [MainThread]: Wrote artifact SemanticManifest to E:\enterprise-contact-center-platform\dbt\target\semantic_manifest.json
+[0m16:31:29.767344 [debug] [MainThread]: Wrote artifact OsiDocument to E:\enterprise-contact-center-platform\dbt\target\osi_document.json
+[0m16:31:29.777106 [debug] [MainThread]: Wrote artifact RunExecutionResult to E:\enterprise-contact-center-platform\dbt\target\run_results.json
+[0m16:31:29.777106 [info ] [MainThread]: 
+[0m16:31:29.777106 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m16:31:29.777106 [info ] [MainThread]: 
+[0m16:31:29.777106 [info ] [MainThread]: Done. PASS=18 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=18
+[0m16:31:29.777106 [debug] [MainThread]: Command `dbt test` succeeded at 16:31:29.777106 after 1.93 seconds
+[0m16:31:29.777106 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025E07F017F0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025E07F78770>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025E06087F50>]}
+[0m16:31:29.777106 [debug] [MainThread]: Flushing usage events
+[0m16:31:31.205711 [debug] [MainThread]: An error was encountered while trying to flush usage events

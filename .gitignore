@@ -5,3 +5,5 @@ __pycache__/
 data/bronze/
 data/silver/
 *.parquet
+data/raw/
+data/dimensions/

@@ -17,9 +17,9 @@ with DAG(
     description="Daily Bronze->Silver->Gold pipeline for contact center interactions",
     schedule_interval="@daily",
     start_date=datetime(2023, 1, 1),
-    end_date=datetime(2025, 12, 31),
+    end_date=datetime(2023, 12, 31),
     catchup=True,
-    max_active_runs=4,
+    max_active_runs=1,
     tags=["contact-center", "etl"],
 ) as dag:
 

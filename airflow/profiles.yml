@@ -1,0 +1,12 @@
+contact_center:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      port: 5432
+      user: dataeng
+      password: dataeng
+      dbname: contact_center
+      schema: public
+      threads: 4

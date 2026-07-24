@@ -172,7 +172,7 @@ Screenshots of the Power BI dashboard:
 
 [Overview dashboard]- (docs\screenshots\Contact center performance dashboard.png)
 [SLA breach by queue]- (docs\screenshots\SLA breach by queue.png) 
-[Agent performance table]- (docs\screenshots\Agent performance.png) 
+[Agent performance table]- (docs\screenshots\Agent performance.png) -->
 
 KPIs surfaced: total interaction volume, average handle time, average CSAT, SLA breach rate, volume and SLA performance by queue, daily interaction trend, and an agent performance leaderboard.
 

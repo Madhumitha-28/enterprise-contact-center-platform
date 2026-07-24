@@ -1,0 +1,48 @@
+# Central configuration for the Enterprise Contact Center Analytics Platform.
+# Non-secret settings only - DB password stays in environment variables / docker-compose,
+# never in this file.
+
+paths:
+  raw_data: data/raw
+  silver_data: data/silver/fact_interaction
+  dimensions_data: data/dimensions
+  logs: logs
+
+data_generation:
+  daily_volume: 12000
+  num_agents: 150
+  num_customers: 20000
+  default_start_date: "2023-01-01"
+  default_end_date: "2023-12-31"
+
+database:
+  host_env_var: DB_HOST        # falls back to "localhost" if unset
+  default_host: localhost
+  port: 5432
+  dbname: contact_center
+  user: dataeng
+
+queues:
+  - queue_id: Q001
+    queue_name: "Card Disputes"
+    sla_threshold_seconds: 420
+  - queue_id: Q002
+    queue_name: "Loan Servicing"
+    sla_threshold_seconds: 600
+  - queue_id: Q003
+    queue_name: "Trading Support"
+    sla_threshold_seconds: 300
+  - queue_id: Q004
+    queue_name: "Fraud & Security"
+    sla_threshold_seconds: 240
+  - queue_id: Q005
+    queue_name: "Account Access"
+    sla_threshold_seconds: 360
+  - queue_id: Q006
+    queue_name: "General Billing"
+    sla_threshold_seconds: 480
+
+logging:
+  level: INFO
+  format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+  log_to_file: true

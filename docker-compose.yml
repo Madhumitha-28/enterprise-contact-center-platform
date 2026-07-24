@@ -20,6 +20,8 @@ services:
     volumes:
       - ./data:/app/data
       - ./pyspark:/app
+      - ./scripts:/app/scripts
+      - ./config:/app/config
     working_dir: /app
     command: ["python", "transform.py"]
     depends_on:

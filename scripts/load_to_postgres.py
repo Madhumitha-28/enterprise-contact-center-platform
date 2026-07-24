@@ -1,9 +1,6 @@
 """
 Load dimensions (JSON) and fact data (Silver Parquet) into Postgres staging tables.
 
-Runs in your local venv (not Docker) - connects to Postgres over
-localhost:5432, which docker-compose already exposes.
-
 Usage:
     python scripts/load_to_postgres.py --load-dimensions
     python scripts/load_to_postgres.py --date 2023-01-01
@@ -11,36 +8,35 @@ Usage:
 
 import argparse
 import json
-import os
 
 import pandas as pd
 import psycopg2
 from psycopg2.extras import execute_values
 
-DB_CONFIG = dict(
-    host=os.environ.get("DB_HOST", "localhost"),
-    port=5432,
-    dbname="contact_center",
-    user="dataeng",
-    password="dataeng",
-)
+from pipeline_common import load_config, get_db_config, get_logger
+
+config = load_config()
+logger = get_logger("load_to_postgres", config)
+DB_CONFIG = get_db_config(config)
+
 
 def get_connection():
     return psycopg2.connect(**DB_CONFIG)
 
 
 def load_dimensions():
+    dims_path = config["paths"]["dimensions_data"]
     conn = get_connection()
     cur = conn.cursor()
 
-    with open("data/dimensions/agents.json") as f:
+    with open(f"{dims_path}/agents.json") as f:
         agents = json.load(f)
-    with open("data/dimensions/customers.json") as f:
+    with open(f"{dims_path}/customers.json") as f:
         customers = json.load(f)
-    with open("data/dimensions/queues.json") as f:
+    with open(f"{dims_path}/queues.json") as f:
         queues = json.load(f)
 
-    print(f"Loading {len(agents)} agents...")
+    logger.info("Loading %d agents...", len(agents))
     cur.execute("TRUNCATE staging.agents")
     execute_values(
         cur,
@@ -48,7 +44,7 @@ def load_dimensions():
         [(a["agent_id"], a["agent_name"], a["team"], a["tenure_months"], a["hire_date"]) for a in agents],
     )
 
-    print(f"Loading {len(customers)} customers...")
+    logger.info("Loading %d customers...", len(customers))
     cur.execute("TRUNCATE staging.customers")
     execute_values(
         cur,
@@ -56,7 +52,7 @@ def load_dimensions():
         [(c["customer_id"], c["account_type"], c["account_tenure_months"], c["region"]) for c in customers],
     )
 
-    print(f"Loading {len(queues)} queues...")
+    logger.info("Loading %d queues...", len(queues))
     cur.execute("TRUNCATE staging.queues")
     execute_values(
         cur,
@@ -67,22 +63,23 @@ def load_dimensions():
     conn.commit()
     cur.close()
     conn.close()
-    print("Dimensions loaded.")
+    logger.info("Dimensions loaded successfully.")
 
 
 def load_fact_for_date(target_date):
     year, month, day = target_date.split("-")
-    parquet_path = f"data/silver/fact_interaction/{year}/{month}/{day}"
+    silver_path = config["paths"]["silver_data"]
+    parquet_path = f"{silver_path}/{year}/{month}/{day}"
 
-    print(f"Reading Silver Parquet from: {parquet_path}")
+    logger.info("Reading Silver Parquet from: %s", parquet_path)
     df = pd.read_parquet(parquet_path)
-    print(f"Loaded {len(df)} rows from Parquet")
+    logger.info("Loaded %d rows from Parquet", len(df))
 
     conn = get_connection()
     cur = conn.cursor()
 
     date_key = int(f"{year}{month}{day}")
-    print(f"Deleting existing staging rows for date_key={date_key} (idempotent reload)...")
+    logger.info("Deleting existing staging rows for date_key=%d (idempotent reload)...", date_key)
     cur.execute("DELETE FROM staging.fact_interaction WHERE date_key = %s", (date_key,))
 
     records = [
@@ -97,7 +94,7 @@ def load_fact_for_date(target_date):
         for row in df.itertuples(index=False)
     ]
 
-    print(f"Inserting {len(records)} rows into staging.fact_interaction...")
+    logger.info("Inserting %d rows into staging.fact_interaction...", len(records))
     execute_values(
         cur,
         """INSERT INTO staging.fact_interaction
@@ -111,21 +108,25 @@ def load_fact_for_date(target_date):
     conn.commit()
     cur.close()
     conn.close()
-    print(f"Fact data loaded for {target_date}.")
+    logger.info("Fact data loaded successfully for %s.", target_date)
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--load-dimensions", action="store_true", help="Load agents/customers/queues")
-    parser.add_argument("--date", help="YYYY-MM-DD - load fact data for this date")
+    parser.add_argument("--load-dimensions", action="store_true")
+    parser.add_argument("--date", help="YYYY-MM-DD")
     args = parser.parse_args()
 
-    if args.load_dimensions:
-        load_dimensions()
-    if args.date:
-        load_fact_for_date(args.date)
-    if not args.load_dimensions and not args.date:
-        parser.print_help()
+    try:
+        if args.load_dimensions:
+            load_dimensions()
+        if args.date:
+            load_fact_for_date(args.date)
+        if not args.load_dimensions and not args.date:
+            parser.print_help()
+    except Exception:
+        logger.exception("Load failed")
+        raise
 
 
 if __name__ == "__main__":

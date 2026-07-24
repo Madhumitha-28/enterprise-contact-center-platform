@@ -12,23 +12,22 @@ Usage (inside the pyspark container):
 import argparse
 import sys
 
+sys.path.insert(0, "scripts")  # so pipeline_common is importable from pyspark/
+
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 from pyspark.sql.types import (
-    StructType, StructField, StringType, IntegerType, BooleanType, TimestampType
+    StructType, StructField, StringType, IntegerType, BooleanType
 )
 
-# SLA thresholds per queue - mirrors data/dimensions/queues.json.
-# Kept in code (rather than re-reading the dimension file) since this
-# is only used to derive sla_breached during cleansing.
-QUEUE_SLA = {
-    "Q001": 420,  # Card Disputes
-    "Q002": 600,  # Loan Servicing
-    "Q003": 300,  # Trading Support
-    "Q004": 240,  # Fraud & Security
-    "Q005": 360,  # Account Access
-    "Q006": 480,  # General Billing
-}
+from pipeline_common import load_config, get_logger
+
+config = load_config()
+logger = get_logger("transform", config)
+
+# SLA thresholds now come from config/pipeline_config.yaml instead of being
+# hardcoded here - editing the config is enough to change SLA policy.
+QUEUE_SLA = {q["queue_id"]: q["sla_threshold_seconds"] for q in config["queues"]}
 
 INTERACTION_SCHEMA = StructType([
     StructField("interaction_id", StringType(), True),
@@ -52,14 +51,12 @@ VALID_INTERACTION_TYPES = ["Call", "Chat"]
 
 
 def build_sla_expr():
-    """Build a CASE WHEN expression mapping queue_id -> sla_threshold_seconds."""
     expr = None
     for queue_id, threshold in QUEUE_SLA.items():
         if expr is None:
             expr = F.when(F.col("queue_id") == queue_id, F.lit(threshold))
         else:
             expr = expr.when(F.col("queue_id") == queue_id, F.lit(threshold))
-    # single otherwise() at the end of the whole chain, for unrecognized queue_id
     return expr.otherwise(F.lit(None).cast(IntegerType()))
 
 
@@ -67,18 +64,14 @@ def transform(spark, target_date, input_path, output_path):
     year, month, day = target_date.split("-")
     raw_path = f"{input_path}/{year}/{month}/{day}/interactions.json"
 
-    print(f"Reading raw data from: {raw_path}")
-    # multiLine=True is required because generate_data.py writes pretty-printed
-    # JSON arrays (json.dump with indent=2), not one-object-per-line JSON Lines.
+    logger.info("Reading raw data from: %s", raw_path)
     df = spark.read.schema(INTERACTION_SCHEMA).option("multiLine", True).json(raw_path)
 
     raw_count = df.count()
-    print(f"Raw record count: {raw_count}")
+    logger.info("Raw record count: %d", raw_count)
 
-    # --- Type conversion ---
     df = df.withColumn("created_at", F.to_timestamp("created_at"))
 
-    # --- Null handling on required fields: drop rows missing any critical field ---
     required_cols = [
         "interaction_id", "interaction_type", "date_key",
         "agent_id", "customer_id", "queue_id",
@@ -88,16 +81,20 @@ def transform(spark, target_date, input_path, output_path):
     df = df.dropna(subset=required_cols)
     after_null_drop = df.count()
     if before_null_drop != after_null_drop:
-        print(f"Dropped {before_null_drop - after_null_drop} rows with nulls in required fields")
+        logger.warning(
+            "Dropped %d rows with nulls in required fields",
+            before_null_drop - after_null_drop,
+        )
 
-    # --- Deduplication on interaction_id ---
     before_dedup = df.count()
     df = df.dropDuplicates(["interaction_id"])
     after_dedup = df.count()
     if before_dedup != after_dedup:
-        print(f"Dropped {before_dedup - after_dedup} duplicate interaction_id rows")
+        logger.warning(
+            "Dropped %d duplicate interaction_id rows",
+            before_dedup - after_dedup,
+        )
 
-    # --- Standardize categorical values ---
     df = df.withColumn(
         "interaction_type",
         F.when(F.col("interaction_type").isin(VALID_INTERACTION_TYPES), F.col("interaction_type"))
@@ -109,41 +106,38 @@ def transform(spark, target_date, input_path, output_path):
          .otherwise(F.lit("Unknown"))
     )
 
-    # --- Recompute handle_time defensively (don't just trust the source) ---
     df = df.withColumn(
         "handle_time_seconds",
         F.col("talk_time_seconds") + F.col("hold_time_seconds") + F.col("wrap_time_seconds")
     )
 
-    # --- Derive sla_breached from queue-specific threshold ---
     df = df.withColumn("sla_threshold_seconds", build_sla_expr())
     df = df.withColumn(
         "sla_breached",
         F.col("handle_time_seconds") > F.col("sla_threshold_seconds")
     ).drop("sla_threshold_seconds")
 
-    # --- CSAT range validation: null out anything outside 1-5 ---
     df = df.withColumn(
         "csat_score",
         F.when(F.col("csat_score").between(1, 5), F.col("csat_score")).otherwise(F.lit(None).cast(IntegerType()))
     )
 
     final_count = df.count()
-    print(f"Final cleansed record count: {final_count}")
+    logger.info("Final cleansed record count: %d", final_count)
 
     out_path = f"{output_path}/{year}/{month}/{day}"
-    print(f"Writing Silver Parquet to: {out_path}")
+    logger.info("Writing Silver Parquet to: %s", out_path)
     df.write.mode("overwrite").parquet(out_path)
 
-    print("Transform complete.")
+    logger.info("Transform complete for %s.", target_date)
     return final_count
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--date", required=True, help="YYYY-MM-DD")
-    parser.add_argument("--input-path", default="data/raw")
-    parser.add_argument("--output-path", default="data/silver/fact_interaction")
+    parser.add_argument("--input-path", default=config["paths"]["raw_data"])
+    parser.add_argument("--output-path", default=config["paths"]["silver_data"])
     args = parser.parse_args()
 
     spark = SparkSession.builder.appName("ContactCenterSilverTransform").getOrCreate()
@@ -151,8 +145,8 @@ def main():
 
     try:
         transform(spark, args.date, args.input_path, args.output_path)
-    except Exception as e:
-        print(f"Transform failed for {args.date}: {e}", file=sys.stderr)
+    except Exception:
+        logger.exception("Transform failed for %s", args.date)
         spark.stop()
         sys.exit(1)
 
